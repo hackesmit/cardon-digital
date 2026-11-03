@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/Link";
 import Reveal from "@/components/site/Reveal";
-import { demoHref, demoIsLive } from "@/lib/demo";
+import { DEMO_HOST, demoHref, demoIsLive } from "@/lib/demo";
+import { lookOf } from "./look";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { demoCardKeys, demosIndex } from "@/lib/i18n/demos-index";
 import { pageMetadata } from "@/lib/i18n/metadata";
@@ -9,7 +10,11 @@ import { rich } from "@/lib/i18n/rich";
 import { site } from "@/lib/i18n/site";
 import "./demos.css";
 
-type Params = { params: Promise<{ locale: string }> };
+type Params = {
+  params: Promise<{ locale: string }>;
+  /** ?look=a|b picks a preview direction (bead hq-iz6ap.1); absent is today's page. */
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
 
 function localeOf(params: { locale: string }): Locale {
   return isLocale(params.locale) ? params.locale : "es";
@@ -54,6 +59,9 @@ export default async function DemosPage(props: Params) {
   const s = site[locale];
   const g = d.grid;
   const href = (path: string) => localePath(locale, path);
+  const look = lookOf(props.searchParams ? await props.searchParams : undefined);
+  // The address the window bar of a direction shows, without its scheme.
+  const host = DEMO_HOST.replace(/^https?:\/\//, "");
 
   // The demo host is a different origin and opens in its own tab. While the
   // host is cleared (lib/demo.ts) every href is this site's own holding page,
@@ -63,7 +71,7 @@ export default async function DemosPage(props: Params) {
     : {};
 
   return (
-    <main id="main" className="pg-demos">
+    <main id="main" className="pg-demos" data-look={look}>
       <span id="top" />
 
       {/* ============================ HERO ============================ */}
@@ -95,6 +103,14 @@ export default async function DemosPage(props: Params) {
                   <article className="dm-card">
                     <div className="dm-shot">
                       <span className="dm-plate" aria-hidden="true" />
+                      {look && (
+                        <span className="dm-bar" aria-hidden="true">
+                          <i />
+                          <i />
+                          <i />
+                          <span className="dm-url">{host}</span>
+                        </span>
+                      )}
                       <img
                         className="dm-img"
                         src={"/media/demos/" + c.image + ".webp"}

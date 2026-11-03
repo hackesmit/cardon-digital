@@ -200,3 +200,31 @@ describe("the preview motion", () => {
     expect(css).not.toMatch(/\.dm-(card|body|shot)[^{]*\{[^}]*visibility:\s*hidden/);
   });
 });
+
+describe("the preview directions (hq-iz6ap.1)", () => {
+  async function withLook(look: string | undefined): Promise<string> {
+    return renderToStaticMarkup(
+      await DemosPage({
+        params: Promise.resolve({ locale: "es" }),
+        searchParams: Promise.resolve(look === undefined ? {} : { look }),
+      }),
+    );
+  }
+
+  it("leaves today's page alone with no look or an unknown one", async () => {
+    for (const look of [undefined, "z"]) {
+      const html = await withLook(look);
+      expect(html).not.toContain("data-look");
+      expect(html).not.toContain("dm-bar");
+    }
+  });
+
+  it("marks the page and draws a window bar per card for each direction", async () => {
+    for (const look of ["a", "b"]) {
+      const html = await withLook(look);
+      expect(html).toContain(`data-look="${look}"`);
+      expect(html.match(/class="dm-bar"/g)?.length).toBe(demoCardKeys.length);
+      expect(html).not.toMatch(/dm-url">https?:/);
+    }
+  });
+});
