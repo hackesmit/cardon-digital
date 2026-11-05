@@ -1,19 +1,42 @@
 # Demos: two visual directions (hq-iz6ap.1)
 
 Daniel, 2026-11-03: the demos feel flat and bloated. This folder holds the
-audit, the two directions and their screenshots. Nothing here is merged; the
-ship bead follows Daniel's pick.
+audit, the two directions and their screenshots.
+
+## Decision (Daniel, 2026-11-05, request r-70420f41)
+
+B, Alive, everywhere: the /demos page, the Enkanto demo and the real Enkanto
+mesero screens. A is removed from both repos. Three fixes shipped with it:
+
+1. Phone floor: the dot grid read as a bumpy texture on a phone. It now draws
+   only at 700px and wider; under that the floor is a plain gradient.
+2. Clipped labels: each zone label sits on the topmost table of its zone, and
+   the Salon tables touch the top of the map, so "SALON" sat on the border
+   line and the rounded corner and read as cut, worst in dark mode. The map
+   now has a transparent top band one label tall, so every label is inside
+   the floor. The border line moved to an outline, which follows the outer
+   edge (an inset shadow would draw a line under the band).
+3. Dark mode: checked at 390, 768 and 1440 in light and dark. A browser
+   check measured every table name and zone label: none clipped, none
+   outside the map, none over a table.
+
+How it ships: /demos always writes data-look="b" (the ?look query is gone);
+Enkanto's index.html writes data-look="b" on its html tag. Removing that
+attribute gives the old look back. Shipped screenshots: the files named
+`*-shipped-*` in this folder.
+
+Not changed here: on a phone the floating "Preguntale al sistema" button in
+the Enkanto demo covers the third Barra table. It did that before this bead.
 
 ## Where to see them
 
-- /demos page: the Vercel preview of this branch, `/demos?look=a` and
-  `/demos?look=b` (no `look` is today's page). Code: `app/[locale]/demos/look.ts`
-  and the PREVIEW DIRECTIONS block at the end of `app/[locale]/demos/demos.css`.
+- /demos page: always look B now. Code: the LOOK B block at the end of
+  `app/[locale]/demos/demos.css`. (The preview used `?look=a|b`, now removed.)
 - Enkanto screens (demo app and the real system share this CSS): branch
   `enkanto-system-106a-hq-iz6ap-1-looks` in rigs/enkanto-system, rules under
-  `html[data-look="a"|"b"]` at the end of css/styles.css, css/rest-mesero.css
-  and css/demo.css. Nothing writes `data-look` yet, so the real app is
-  unchanged; the screenshots set it by hand. Guard: tests/direcciones-look.test.mjs.
+  `html[data-look="b"]` at the end of css/styles.css, css/rest-mesero.css
+  and css/demo.css; index.html writes the attribute. Guard:
+  tests/direcciones-look.test.mjs.
 - Screenshots in this folder: the mesero screen in demo and real mode, phone
   and desktop, before and in both directions.
 

@@ -184,20 +184,16 @@
   .pg-demos .dm-cell:nth-child(even) .dm-card:focus-within .dm-plate{transform:none;}
 }
 
-/* ============================ PREVIEW DIRECTIONS (hq-iz6ap.1) ============================
-   Two looks for Daniel to pick from, each scoped to .pg-demos[data-look]; with
-   no ?look the page above is untouched. Both answer the same audit: the page
-   was flat (one plate behind every screen, one shadow, a card that is a box in
-   a box) and bloated (a hero, a 4-row stack of tall cards, two labels per
-   card, a close section and a diagnostic, about 4000px at 1440).
+/* ============================ LOOK B, ALIVE (hq-iz6ap.1) ============================
+   Daniel picked B on 2026-11-05 for this page and the Enkanto screens. It hangs
+   on .pg-demos[data-look="b"], which page.tsx always writes. It answers the
+   audit: the page was flat (one plate behind every screen, one shadow, a card
+   that is a box in a box). Stripe's way: a window around each screen with a
+   live dot, the module's own hue as a soft glow behind it, a slight tilt that
+   settles on hover, a staggered arrival. Every movement stops under reduced
+   motion. */
 
-   A, Tight: Linear's way. Two screens to a row, depth from hairlines and one
-   inner highlight, motion only on a pointer (150ms), half the page height.
-   B, Alive: Stripe's way. A window around each screen with a live dot, the
-   module's own hue as a soft glow behind it, a slight tilt that settles on
-   hover, a staggered arrival. Every movement stops under reduced motion. */
-
-/* The window bar both looks share: three dots and the demo's address. */
+/* The window bar: three dots and the demo's address. */
 .pg-demos[data-look] .dm-bar{
   position:relative;z-index:1;
   display:flex;align-items:center;gap:6px;
@@ -215,64 +211,6 @@
   font-variant-numeric:tabular-nums;letter-spacing:0.01em;
 }
 .pg-demos[data-look] .dm-img{border-radius:0 0 8px 8px;}
-
-/* ---------------------------- A, Tight ---------------------------- */
-
-.pg-demos[data-look="a"] .hero{padding-bottom:0;}
-.pg-demos[data-look="a"] .hero h1{font-size:clamp(2rem,4.2vw,3.1rem);letter-spacing:-0.015em;}
-.pg-demos[data-look="a"] .hero-sub{max-width:56ch;font-size:1rem;}
-.pg-demos[data-look="a"] .dm-sec{padding-top:clamp(22px,3vw,34px);padding-bottom:clamp(30px,4vw,48px);}
-
-.pg-demos[data-look="a"] .dm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.pg-demos[data-look="a"] .dm-card{
-  grid-template-columns:minmax(0,1fr);
-  gap:0;align-items:stretch;padding:0;overflow:hidden;
-  border:1px solid var(--line);border-radius:10px;
-  background:var(--panel);
-  box-shadow:inset 0 1px 0 color-mix(in srgb, var(--panel) 60%, white 40%), 0 1px 2px rgba(0,0,0,0.06);
-  transition:border-color .15s ease, box-shadow .15s ease;
-}
-.pg-demos[data-look="a"] .dm-cell:nth-child(even) .dm-shot{order:0;}
-.pg-demos[data-look="a"] .dm-plate{display:none;}
-.pg-demos[data-look="a"] .dm-shot{padding:12px 12px 0;background:var(--card);border-bottom:1px solid var(--line-soft);}
-.pg-demos[data-look="a"] .dm-img{box-shadow:none;transition:transform .15s ease;}
-.pg-demos[data-look="a"] .dm-card:hover,
-.pg-demos[data-look="a"] .dm-card:focus-within{
-  border-color:var(--primary-dim);
-  box-shadow:inset 0 1px 0 color-mix(in srgb, var(--panel) 60%, white 40%), 0 8px 24px -16px rgba(0,0,0,0.35);
-}
-.pg-demos[data-look="a"] .dm-card:hover .dm-img,
-.pg-demos[data-look="a"] .dm-card:focus-within .dm-img{transform:translateY(-2px);box-shadow:none;}
-.pg-demos[data-look="a"] .dm-card:hover .dm-plate{transform:none;}
-
-.pg-demos[data-look="a"] .dm-body{padding:16px 18px 18px;}
-.pg-demos[data-look="a"] .dm-body .kicker{margin-bottom:6px;}
-.pg-demos[data-look="a"] .dm-title{font-size:clamp(1.12rem,1.5vw,1.3rem);}
-/* One line of before, one of after: the label column goes, the dot says which. */
-.pg-demos[data-look="a"] .dm-story{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;}
-.pg-demos[data-look="a"] .dm-k{display:none;}
-.pg-demos[data-look="a"] .dm-v{font-size:0.92rem;line-height:1.45;padding-left:14px;position:relative;}
-.pg-demos[data-look="a"] .dm-v::before{
-  content:"";position:absolute;left:0;top:0.55em;width:6px;height:6px;border-radius:50%;
-  background:var(--primary);
-}
-.pg-demos[data-look="a"] .dm-before::before{background:transparent;border:1px solid var(--muted);}
-.pg-demos[data-look="a"] .dm-open{
-  margin-top:14px;padding:0;border:0;background:none;
-  color:var(--primary-text);font-weight:600;font-size:0.9rem;
-}
-.pg-demos[data-look="a"] .dm-card:hover .dm-open{background:none;}
-.pg-demos[data-look="a"] .dm-honest{margin-top:16px;font-size:0.82rem;}
-.pg-demos[data-look="a"] .dm-after{padding-top:clamp(20px,3vw,34px);padding-bottom:clamp(20px,3vw,34px);}
-.pg-demos[data-look="a"] .dm-after-inner h2{font-size:clamp(1.3rem,2.2vw,1.7rem);}
-
-@media (max-width:760px){
-  .pg-demos[data-look="a"] .dm-grid{grid-template-columns:minmax(0,1fr);}
-}
-@media (max-width:520px){
-  .pg-demos[data-look="a"] .dm-open{align-self:flex-start;}
-  .pg-demos[data-look="a"] .dm-shot{padding:8px 8px 0;}
-}
 
 /* ---------------------------- B, Alive ---------------------------- */
 

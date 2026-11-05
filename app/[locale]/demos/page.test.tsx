@@ -201,30 +201,18 @@ describe("the preview motion", () => {
   });
 });
 
-describe("the preview directions (hq-iz6ap.1)", () => {
-  async function withLook(look: string | undefined): Promise<string> {
-    return renderToStaticMarkup(
-      await DemosPage({
-        params: Promise.resolve({ locale: "es" }),
-        searchParams: Promise.resolve(look === undefined ? {} : { look }),
-      }),
+describe("look B, Alive (hq-iz6ap.1)", () => {
+  it("wears look B and draws a window bar per card, whatever the query", async () => {
+    const html = renderToStaticMarkup(
+      await DemosPage({ params: Promise.resolve({ locale: "es" }) }),
     );
-  }
-
-  it("leaves today's page alone with no look or an unknown one", async () => {
-    for (const look of [undefined, "z"]) {
-      const html = await withLook(look);
-      expect(html).not.toContain("data-look");
-      expect(html).not.toContain("dm-bar");
-    }
+    expect(html).toContain('data-look="b"');
+    expect(html.match(/class="dm-bar"/g)?.length).toBe(demoCardKeys.length);
+    expect(html).not.toMatch(/dm-url">https?:/);
   });
 
-  it("marks the page and draws a window bar per card for each direction", async () => {
-    for (const look of ["a", "b"]) {
-      const html = await withLook(look);
-      expect(html).toContain(`data-look="${look}"`);
-      expect(html.match(/class="dm-bar"/g)?.length).toBe(demoCardKeys.length);
-      expect(html).not.toMatch(/dm-url">https?:/);
-    }
+  it("ships no other look", () => {
+    const css = readFileSync(join(ROOT, "app", "[locale]", "demos", "demos.css"), "utf8");
+    expect(css).not.toMatch(/data-look="(?!b")/);
   });
 });
