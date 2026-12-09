@@ -10,6 +10,38 @@ Since 2026-11-03 (Daniel, epic hq-3f6ut) this repo builds two sites:
 
 The brand is chosen at build time. Nothing switches at request time.
 
+## Two divisions, one domain (since 2026-11-20)
+
+Daniel, 2026-11-20 (bead hq-yj0hq): no separate domain. The two builds are
+two divisions of Cardon Digital on cardondigital.com:
+
+| Division | Address | Build |
+| --- | --- | --- |
+| Cardon Digital (general) | https://cardondigital.com | Vercel project cardon-digital |
+| Racimo por Cardon (wine) | https://vino.cardondigital.com | Vercel project cardon-vino, `NEXT_PUBLIC_SITE=vino`, `NEXT_PUBLIC_SITE_URL=https://vino.cardondigital.com` |
+
+Why a subdomain and not a path (cardondigital.com/vino): the brand is read at
+module load in about 37 files and in the dictionaries, so a path would need a
+request-time rewrite of every page on a public money surface. The subdomain
+costs one CNAME on the domain Cardon owns (no purchase) and reuses the switch
+as built: its own canonical, sitemap, robots.txt, llms.txt, OG art and JSON-LD,
+indexable because `NEXT_PUBLIC_SITE_URL` is not a vercel.app address. Each
+division is its own search property. The cost is two deploys from one repo:
+a new env var on cardon usually needs copying to cardon-vino (never GA4).
+The address says "vino", not the label, so a rename (`VINO_NAME`) needs no
+new address.
+
+The top bar of both carries the division switch
+(`components/site/DivisionSwitch.tsx`, `divisionHref` in `lib/brand.ts`):
+two links, the current one marked by `aria-current` and its accent (gold for
+Cardon Digital, wine for Racimo), the other going to the matching page of the
+other division (the same page when it has it, its guides index for a guide,
+its home otherwise). cardon-vino.vercel.app answers 308 to the subdomain
+(`vinoHostRedirects`) and cardondigital.com 301s the wine routes there
+(`NEXT_PUBLIC_VINO_URL`). `scripts/vino-go-public.sh vino.cardondigital.com
+Racimo --apply` sets and verifies all of it; the DNS record (CNAME vino to
+Vercel) is set at Namecheap.
+
 ## The switch
 
 | Variable | Values | Effect |
@@ -60,7 +92,32 @@ A route both brands serve (about, contact, pricing, legal, `/software`)
 renders the same page file for both; the page reads `BRAND` or a per-brand
 dictionary where its content differs. The home page dispatches:
 `app/[locale]/page.tsx` renders `components/pages/home-cardon.tsx` or
-`components/pages/home-vino.tsx`.
+`components/pages/home-vino.tsx` (copy in `lib/i18n/home-vino.ts`).
+
+### Wine copy on a shared dictionary
+
+The wine pages keep one dictionary each. Where the wine brand's page says
+something else (its name, no website or ads offer, a diagnostic line about the
+operation), the file declares only those strings as `enVino` and `esVino`
+beside `en` and `es`, and exports `withVariant(en, enVino)` on vino and the
+plain `en` on cardon (`lib/i18n/variant.ts`). A list in a variant replaces the
+base list whole. A block only the wine brand carries (the FAQs of the winery
+page, the two cases and the demos) is its own `enFaq`/`esFaq` declaration,
+exported through `vinoOnly`, which is null on cardon.
+
+Copy names the wine brand as `{brand}`; `branded` fills it from `BRAND.name`
+when the module loads, so the name is typed nowhere and the copy checker
+reads whole sentences. `scripts/copy-check.mjs` reads `enVino`, `esVino`,
+`enFaq` and `esFaq` as their locale, so variants meet the same rules.
+
+`app/vino-pages.test.tsx` renders every wine page on the vino build, with
+the brand's name mocked to a sentinel, and fails on a link to a route vino
+does not serve, a link to cardondigital.com in a page body, a page that types
+the brand's name, a Cardon service offered on a wine page, or a moved page
+missing the AEO checklist (title in 60 characters with the template, a 40 to
+60 word answer first, an FAQ with FAQPage markup, descriptive alt text). A
+shared page another bead still has to split sits in its `PENDING` list, which
+fails once that page is clean so the entry cannot outlive the work.
 
 ## Indexing
 
@@ -81,8 +138,17 @@ llms.txt, security.txt and JSON-LD comes from `SITE_URL` (`lib/i18n/metadata.ts`
 which is `BRAND.siteUrl`. On vino the JSON-LD organization is the brand,
 typed `Organization` and `Brand`, with `parentOrganization` Cardon Digital by
 the `@id` cardondigital.com gives it, and no address. The manifest takes the
-brand's name. Not yet per brand: the icons and the Open Graph image, which the
-wine brand shares with Cardon until it has its own artwork.
+brand's name. The share card and icons are per brand too (`lib/brand-art.ts`,
+bead hq-3f6ut.8): cardon keeps its static files (`public/og.png`,
+`public/icon.svg`, `public/favicon.ico`, `public/apple-icon.png`,
+`public/brand/cardon-icon-*.png`); vino's are drawn at build time from
+`BRAND.name` by `app/brand-art/[file]/route.tsx` (next/og), so a new name
+redraws them, and its icons are the name's initial on the wine ground until
+the brand has a mark. The icons are declared in `app/layout.tsx`, never as
+`app/icon.*`, `app/favicon.ico` or `app/opengraph-image.*` file conventions,
+which Next links on both brands (a test fails on one). A vino build also
+rewrites Cardon's root paths (`/og.png`, `/icon.svg`, `/favicon.ico`,
+`/apple-icon.png`) to its own art (`VINO_ART_REWRITES`, `next.config.mjs`).
 
 ## Security headers and CSP
 
@@ -106,6 +172,33 @@ Both build from github.com/hackesmit/cardon-digital, branch `main`.
 When the wine domain is attached: set `NEXT_PUBLIC_SITE_URL` on cardon-vino
 (the brand becomes indexable) and `NEXT_PUBLIC_VINO_URL` on cardon-digital
 (the wine routes start redirecting), then redeploy both.
+
+`scripts/vino-go-public.sh <domain> "<Name>"` does all of it (bead hq-60dkt):
+with no flag it prints the plan, `--apply` adds the domain and www to
+cardon-vino, stops with the DNS records to set if they do not point at Vercel
+yet, then sets both variables, redeploys both projects and verifies,
+`--verify` runs only the checks. It refuses an unregistered domain and a name
+that `VINO_NAME` in lib/brand.ts on main does not carry yet: the rename is a
+one-line commit merged first, so the name stays in git. It never buys a domain
+or edits DNS at the registrar. Once `NEXT_PUBLIC_SITE_URL` is set,
+cardon-vino.vercel.app answers 308 to the same path on the domain
+(`vinoHostRedirects`, lib/brand-env.mjs); preview addresses stay reachable.
+
+The wine build has had a contact form, WhatsApp and the booking link since
+2026-11-19: cardon-vino carries `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`,
+`NEXT_PUBLIC_WHATSAPP` and `NEXT_PUBLIC_BOOKING_URL` with cardon-digital's
+values. It has no `NEXT_PUBLIC_GA4_ID`: give it its own GA4 property, never
+Cardon's.
+
+## Websites on the wine brand
+
+`/sitios-web` is on both lists (bead hq-60dkt, Daniel 2026-11-18): cardon
+serves websites for any business there, the wine brand serves websites for
+wineries (`components/pages/sitios-vino.tsx`, `lib/i18n/sitios-vino.ts`), the
+page the winery outreach links to. Being on both lists, it never redirects. Its
+prices are the shared website packages in lib/pricing.ts; a fix is sold as the
+package it needs. It is in the wine footer and on the wine /precios, not in
+the header, which wraps at 1366 px with an eighth entry.
 
 To build both locally into separate output directories, use two copies of the
 tree (Next reads `distDir` from the config, not the environment), or build one

@@ -451,16 +451,6 @@
   line-height: 1.6;
   max-width: 48ch;
 }
-/* The board plays across the full block rather than in a column: the six
-   parts settle into one working board, and at a half-column width the
-   soldered traces between them are too fine to read. Capped so it does not
-   letterbox into a banner on a wide screen. */
-.pg-home .tools-vis {
-  margin-top: clamp(26px, 3.4vw, 42px);
-  max-width: 680px;
-  margin-left: auto;
-  margin-right: auto;
-}
 .pg-home .gets-more {
   margin-top: clamp(20px, 2.6vw, 30px);
   font-size: 0.92rem;
@@ -1294,6 +1284,12 @@
 .pg-home .proof-grid-3 {
   grid-template-columns: repeat(3, 1fr);
 }
+/* Two still proof cards on the Cardon home since hq-3f6ut.3: the case pages
+   moved to the wine brand, so neither card links anywhere. */
+.pg-home .proof-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+}
 .pg-home .proof-item-still {
   cursor: default;
 }
@@ -1308,6 +1304,18 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(14px, 1.8vw, 22px);
+}
+/* The AI answers card has no photograph, so it runs the full width under the
+   three that do, and its body keeps a readable measure. */
+.pg-home .svc-card-wide {
+  grid-column: 1 / -1;
+}
+.pg-home .svc-card-wide .svc-body {
+  max-width: 68ch;
+}
+/* The one line to the wine brand reads as a quiet aside under the arc line. */
+.pg-home .svc-wine {
+  margin-top: 6px;
 }
 .pg-home .svc-card {
   display: flex;
@@ -1458,7 +1466,8 @@
   }
 }
 @media (max-width: 640px) {
-  .pg-home .proof-grid-3 {
+  .pg-home .proof-grid-3,
+  .pg-home .proof-grid-2 {
     grid-template-columns: 1fr;
   }
   .pg-home .fam-grid-4 {

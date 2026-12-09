@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { brandIndexable, parseBrand, parseOrigin } from "./brand-env.mjs";
-import { CARDON_URL, VINO_FALLBACK_URL, brandConfig, servesPath } from "./brand";
+import { CARDON_URL, VINO_FALLBACK_URL, VINO_NAME, brandConfig, servesPath, wineLink } from "./brand";
 
 /**
  * The brand switch (bead hq-3f6ut.1). The fail-closed rules each have a case
@@ -138,6 +138,26 @@ describe("brand config", () => {
     expect(brandConfig({ vinoUrl: "https://vino.example" }).crossLink).toBe("https://vino.example");
   });
 
+  it("keeps the wine pages out of cardon's nav and footer, domain set or not (hq-3f6ut.3)", () => {
+    for (const env of [{}, { vinoUrl: "https://vino.example" }]) {
+      const b = brandConfig(env);
+      const links = [...b.nav.services, ...b.nav.after, ...b.footer];
+      for (const bad of ["wineries", "modules", "demos", "work", "footerWork"]) {
+        expect(links.some((l) => l.label === bad), bad).toBe(false);
+      }
+      for (const l of links) {
+        expect(["/industries/winery", "/demos", "/demo", "/work/monte-xanic", "/work/enkanto"]).not.toContain(l.path);
+      }
+    }
+  });
+
+  it("points cardon's one wine link at the winery page, then at the wine domain once set", () => {
+    expect(brandConfig({ site: "vino" }).name).toBe(VINO_NAME);
+    expect(wineLink(brandConfig({}), "es")).toBe("/es/industries/winery");
+    expect(wineLink(brandConfig({ vinoUrl: "https://vino.example" }), "en")).toBe("https://vino.example/en");
+    expect(wineLink(brandConfig({ site: "vino" }), "es")).toBeNull();
+  });
+
   it("matches a guide slug as one segment and nothing deeper", () => {
     const b = brandConfig({});
     expect(servesPath(b, "/guias/cualquiera")).toBe(true);
@@ -190,7 +210,9 @@ describe("per-brand site files", () => {
     expect(paths).toContain("/");
     expect(paths).toContain("/software");
     expect(paths).toContain("/work/monte-xanic");
-    for (const p of ["/sitios-web", "/anuncios", "/visibilidad-ia", "/estilos"]) expect(paths).not.toContain(p);
+    // /sitios-web is the wine brand's websites-for-wineries page (bead hq-60dkt).
+    expect(paths).toContain("/sitios-web");
+    for (const p of ["/anuncios", "/visibilidad-ia", "/estilos"]) expect(paths).not.toContain(p);
     // No wine guide exists yet, so neither the index nor a Cardon guide is listed.
     for (const p of Array.from(paths)) expect(p.startsWith("/guias"), p).toBe(false);
 
@@ -199,9 +221,15 @@ describe("per-brand site files", () => {
 
     const llms = await (await import("../app/llms.txt/route")).GET().text();
     expect(llms.startsWith("# " + BRAND.name + "\n")).toBe(true);
-    expect(llms).not.toContain("/sitios-web");
+    expect(llms).toContain("https://vino.example/es/sitios-web");
+    expect(llms).not.toContain("/anuncios");
     expect(llms).not.toContain("/guias");
-    expect(llms).not.toContain("cardondigital.com/");
+    // Cardon's pages are not listed; only its division home is (bead hq-yj0hq).
+    const cardonLinks = llms.split("\n").filter((l) => l.includes("cardondigital.com/"));
+    expect(cardonLinks).toEqual([
+      expect.stringMatching(/^- \[Cardon Digital\]\(https:\/\/cardondigital\.com\/es\): /),
+      expect.stringMatching(/^- \[Cardon Digital\]\(https:\/\/cardondigital\.com\/en\): /),
+    ]);
     expect(llms).toContain("https://vino.example/es/software");
 
     const { securityTxt } = await import("../app/.well-known/security.txt/security");
@@ -237,6 +265,36 @@ describe("per-brand site files", () => {
     expect(CARDON_ORGANIZATION_ID).toBe("https://cardondigital.com/#organization");
     const founder = graph.find((n) => n["@type"] === "Person");
     expect(founder?.worksFor).toEqual({ "@id": CARDON_ORGANIZATION_ID });
+  });
+
+  it("cardon: the organization names the wine division as its department once it has an address", async () => {
+    await under({ site: "cardon", vinoUrl: "https://vino.cardondigital.com" });
+    const { organizationLd } = await import("./seo/jsonld");
+    const { VINO_NAME } = await import("./brand");
+    expect(organizationLd("es").department).toEqual({
+      "@type": ["Organization", "Brand"],
+      "@id": "https://vino.cardondigital.com/#organization",
+      name: VINO_NAME,
+      url: "https://vino.cardondigital.com",
+    });
+    await under({ site: "cardon" });
+    const again = await import("./seo/jsonld");
+    expect(again.organizationLd("es")).not.toHaveProperty("department");
+  });
+
+  it("llms.txt of each division links both division homes once the wine one has an address", async () => {
+    await under({ site: "cardon", vinoUrl: "https://vino.cardondigital.com" });
+    const c = (await import("../app/llms.txt/llms")).llmsTxt("formOnly");
+    expect(c).toContain("](https://cardondigital.com/es)");
+    expect(c).toContain("](https://vino.cardondigital.com/es)");
+    expect(c).toContain("](https://vino.cardondigital.com/en)");
+    await under({ site: "vino", siteUrl: "https://vino.cardondigital.com" });
+    const v = (await import("../app/llms.txt/llms")).llmsTxt("formOnly");
+    expect(v).toContain("](https://cardondigital.com/en)");
+    expect(v).toContain("](https://vino.cardondigital.com/en)");
+    await under({ site: "cardon" });
+    const none = (await import("../app/llms.txt/llms")).llmsTxt("formOnly");
+    expect(none).not.toContain("vino.cardondigital.com");
   });
 
   it("vino: the guides registry holds only wine guides", async () => {

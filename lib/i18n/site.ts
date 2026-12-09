@@ -14,14 +14,18 @@ import { BRAND } from "../brand";
 
 const en = {
   skipToContent: "Skip to content",
+  /** Said while a page is still on its way, for a reader that cannot see the
+      mark drawing itself. */
+  loading: "Loading",
   brandHome: "Cardon Digital home",
   brandline: "Websites, Google Ads and software",
   /** The 404 page. Shown for any address that does not resolve to a route. */
   notFound: {
     metaTitle: "Page not found",
-    eyebrow: "404",
-    title: "That page is not here.",
-    body: "The link may be old, or the address may carry a typo. The services, the cases and the diagnostic are all one step away from the home page.",
+    /** The code itself: it stands on the ground line in NotFoundBody. */
+    code: "404",
+    title: "This page got lost in the desert.",
+    body: "The link may be old, or the address may carry a typo. From the home page everything is one step away.",
     home: "Back to the home page",
   },
   meta: {
@@ -60,6 +64,13 @@ const en = {
     switchAria: "Ver esta página en español",
     switchShort: "ES",
   },
+  /** The division switch in the top bar (bead hq-yj0hq): what each division
+      is for, under its name, and the switch's own label. */
+  division: {
+    label: "Divisions",
+    cardon: "Business",
+    vino: "Wineries",
+  },
   /** The diagnostic block closes every page; only its body copy changes. */
   diag: {
     kicker: "Start here",
@@ -83,14 +94,17 @@ const en = {
 
 const es: typeof en = {
   skipToContent: "Saltar al contenido",
+  /** Said while a page is still on its way, for a reader that cannot see the
+      mark drawing itself. */
+  loading: "Cargando",
   brandHome: "Cardon Digital, inicio",
   brandline: "Sitios web, anuncios y software",
   /** The 404 page. Shown for any address that does not resolve to a route. */
   notFound: {
     metaTitle: "Página no encontrada",
-    eyebrow: "404",
-    title: "No encontramos esa página.",
-    body: "Puede que el enlace sea viejo o que la dirección traiga un error de dedo. Los servicios, los casos y el diagnóstico están a un paso de la página de inicio.",
+    code: "404",
+    title: "Esta página se perdió en el desierto.",
+    body: "El enlace puede ser viejo, o la dirección puede traer un error de dedo. Desde el inicio tiene todo a un paso.",
     home: "Volver al inicio",
   },
   meta: {
@@ -125,6 +139,11 @@ const es: typeof en = {
     switchLabel: "English",
     switchAria: "View this page in English",
     switchShort: "EN",
+  },
+  division: {
+    label: "Divisiones",
+    cardon: "Negocios",
+    vino: "Bodegas",
   },
   diag: {
     kicker: "Empiece aquí",
@@ -163,6 +182,13 @@ const vino: Dict<SiteDict> = {
         "Software for a winery's production, hospitality and restaurant, built in Baja California by Cardon Digital, with prices published.",
       ogAlt: name + ": software for wineries, by Cardon",
     },
+    // The diagnostic on this brand looks at the winery's operation, so its
+    // line drops the AI-answers check, which is Cardon's service (hq-3f6ut.2).
+    diag: {
+      ...en.diag,
+      price:
+        "**Free.** No retainer, no obligation. If the memo shows work worth doing, we propose the build and you decide.",
+    },
   },
   es: {
     ...es,
@@ -174,6 +200,11 @@ const vino: Dict<SiteDict> = {
       description:
         "Software para la producción, la hospitalidad y el restaurante de una bodega, hecho en Baja California por Cardon Digital, con precios publicados.",
       ogAlt: name + ": software para bodegas, por Cardon",
+    },
+    diag: {
+      ...es.diag,
+      price:
+        "**Sin costo.** Sin anticipo y sin compromiso. Si el informe muestra trabajo que vale la pena hacer, le presentamos una propuesta y usted decide.",
     },
   },
 };

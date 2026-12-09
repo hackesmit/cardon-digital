@@ -141,6 +141,25 @@ a:focus-visible,button:focus-visible,.cta:focus-visible,.map-marker:focus-visibl
   border-bottom:1px solid var(--line);
 }
 .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;}
+/* The division switch (bead hq-yj0hq): a slim row above the bar on every page.
+   Each division has its accent, which marks the one you are in: wine for the
+   wine division, the gold for Cardon Digital (the clay stays the one action). */
+.site-header{--division:var(--secondary);}
+.site-header[data-division="vino"]{--division:var(--primary);}
+.site-header{border-top:3px solid var(--division);}
+.division-bar{border-bottom:1px solid var(--line-soft);}
+.division-list{display:flex;gap:4px;list-style:none;margin:0 auto;padding-top:4px;padding-bottom:4px;}
+.division-link{display:inline-flex;align-items:baseline;gap:8px;min-height:32px;padding:6px 12px;border-radius:999px;
+  color:var(--text-dim);text-decoration:none;font-size:13px;line-height:1.2;border:1px solid transparent;}
+.division-link:hover{color:var(--text);border-color:var(--line);}
+.division-link:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
+.division-name{font-weight:600;}
+.division-link[aria-current="true"]{color:var(--text);border-color:var(--division);
+  background:color-mix(in srgb, var(--division) 14%, transparent);}
+.division-link.division-vino{--division:var(--primary);}
+.division-link.division-cardon{--division:var(--secondary);}
+@media (max-width:420px){.division-link{gap:6px;padding:6px 10px;font-size:12px;}}
+
 /* Logo (2026-10-16): the lettering alone in the text ink, no scene; it is paths, so it needs
    no font. The colour artwork is for the icons, the share image and print. */
 .brand{display:inline-flex;align-items:center;flex-shrink:0;color:var(--text);}
@@ -431,28 +450,6 @@ h2{font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:-0.02em;}
 .ov-badge-box{fill:none;stroke:var(--primary);stroke-width:1.4;}
 .ov-badge-text{fill:var(--primary-text);}
 .ov-foot{fill:var(--muted);}
-
-/* ---- Tools: parts placed and wired into one board (play once) ---- */
-.tools-vis{position:relative;padding:22px 20px;}
-.tools-svg{display:block;width:100%;height:auto;}
-.tools-svg .blk{transition:transform 1s cubic-bezier(.6,0,.2,1), opacity .9s ease;transform-box:fill-box;transform-origin:center;}
-.tools-svg .solder,.tools-svg .screen-detail{transition:opacity .8s ease .5s;}
-.tools-svg .solder,.tools-svg .screen-detail{opacity:1;}
-.tools-vis[data-anim="pre"] .solder,.tools-vis[data-anim="pre"] .screen-detail{opacity:0;}
-.tools-vis[data-anim="pre"] .blk-a{transform:translate(-46px,34px) rotate(-9deg);opacity:.32;}
-.tools-vis[data-anim="pre"] .blk-b{transform:translate(52px,-30px) rotate(7deg);opacity:.32;}
-.tools-vis[data-anim="pre"] .blk-c{transform:translate(-38px,-40px) rotate(6deg);opacity:.32;}
-.tools-vis[data-anim="pre"] .blk-d{transform:translate(44px,40px) rotate(-6deg);opacity:.32;}
-.tools-vis[data-anim="pre"] .blk-e{transform:translate(-58px,-8px) rotate(-4deg);opacity:.32;}
-.tools-vis[data-anim="pre"] .blk-f{transform:translate(60px,10px) rotate(5deg);opacity:.32;}
-.tl-board{fill:none;stroke:var(--primary-dim);stroke-width:1.3;}
-.tl-solder{stroke:var(--primary);}
-.tl-card{fill:var(--card);stroke:var(--line);stroke-width:1.2;}
-.tl-primary{fill:var(--primary);}
-.tl-secondary{fill:var(--secondary);}
-.tl-muted{fill:var(--muted);}
-.tl-stroke-muted{stroke:var(--muted);}
-.tl-stroke-secondary{stroke:var(--secondary);}
 
 /* ============================ MAP OF SECTORS ============================ */
 .sectors{padding:clamp(58px,8vw,108px) 0;}
@@ -769,7 +766,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:-0.02em;}
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 }
 .scene-tw{
-  position:absolute;left:0;bottom:calc(var(--sh) * 0.3);
+  position:absolute;left:0;bottom:calc(var(--sh) * 0.318);
   width:var(--tw);height:var(--tw);
   transform:translateX(calc(-1 * var(--tw) - 4px));visibility:hidden;
 }
