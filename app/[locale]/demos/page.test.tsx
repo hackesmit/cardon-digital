@@ -202,3 +202,19 @@ describe("the preview motion", () => {
     expect(css).not.toMatch(/\.dm-(card|body|shot)[^{]*\{[^}]*visibility:\s*hidden/);
   });
 });
+
+describe("look B, Alive (hq-iz6ap.1)", () => {
+  it("wears look B and draws a window bar per card, whatever the query", async () => {
+    const html = renderToStaticMarkup(
+      await DemosPage({ params: Promise.resolve({ locale: "es" }) }),
+    );
+    expect(html).toContain('data-look="b"');
+    expect(html.match(/class="dm-bar"/g)?.length).toBe(demoCardKeys.length);
+    expect(html).not.toMatch(/dm-url">https?:/);
+  });
+
+  it("ships no other look", () => {
+    const css = readFileSync(join(ROOT, "app", "[locale]", "demos", "demos.css"), "utf8");
+    expect(css).not.toMatch(/data-look="(?!b")/);
+  });
+});

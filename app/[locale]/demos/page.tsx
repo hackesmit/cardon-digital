@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/Link";
 import Reveal from "@/components/site/Reveal";
-import { demoHref, demoIsLive } from "@/lib/demo";
+import { DEMO_HOST, demoHref, demoIsLive } from "@/lib/demo";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { demoCardKeys, demosIndex, demosIndexFaq } from "@/lib/i18n/demos-index";
 import Faq from "@/components/site/Faq";
@@ -55,6 +55,8 @@ export default async function DemosPage(props: Params) {
   const s = site[locale];
   const g = d.grid;
   const href = (path: string) => localePath(locale, path);
+  // The address each window bar shows, without its scheme.
+  const host = DEMO_HOST.replace(/^https?:\/\//, "");
 
   // The demo host is a different origin and opens in its own tab. While the
   // host is cleared (lib/demo.ts) every href is this site's own holding page,
@@ -63,8 +65,10 @@ export default async function DemosPage(props: Params) {
     ? { target: "_blank" as const, rel: "noopener noreferrer" }
     : {};
 
+  // Look B, Alive (hq-iz6ap.1), Daniel's pick of 2026-11-05: demos.css hangs
+  // it on data-look="b", so dropping the attribute gives the old page.
   return (
-    <main id="main" className="pg-demos">
+    <main id="main" className="pg-demos" data-look="b">
       <span id="top" />
 
       {/* ============================ HERO ============================ */}
@@ -96,6 +100,12 @@ export default async function DemosPage(props: Params) {
                   <article className="dm-card">
                     <div className="dm-shot">
                       <span className="dm-plate" aria-hidden="true" />
+                      <span className="dm-bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                        <span className="dm-url">{host}</span>
+                      </span>
                       <img
                         className="dm-img"
                         src={"/media/demos/" + c.image + ".webp"}

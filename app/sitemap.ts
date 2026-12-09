@@ -27,7 +27,7 @@ const routes = [
   { path: "/anuncios", priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-11-20" },
   { path: "/software", priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-11-20" },
   { path: "/visibilidad-ia", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-11-20" },
-  { path: "/demos", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-11-10" },
+  { path: "/demos", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-12-09" },
   { path: "/estilos", priority: 0.7, changeFrequency: "monthly" as const, lastModified: "2026-10-30" },
   { path: "/precios", priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-11-19" },
   { path: "/work/monte-xanic", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-11-03" },
