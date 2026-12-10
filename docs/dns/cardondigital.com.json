@@ -1,0 +1,93 @@
+{
+  "domain": "cardondigital.com",
+  "captured_at": "2026-12-10",
+  "source": "Namecheap Advanced DNS page (SHOW MORE expanded) cross-checked by dig via the local resolver",
+  "nameservers_before": [
+    "dns1.registrar-servers.com",
+    "dns2.registrar-servers.com"
+  ],
+  "nameserver_mode_before": "Namecheap BasicDNS (Standard Nameservers)",
+  "rollback": "Namecheap Domain tab, Nameservers: Namecheap BasicDNS (dns1/dns2.registrar-servers.com). Records stay in the Namecheap zone.",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "value": "76.76.21.21",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "demo",
+      "value": "76.76.21.21",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "value": "send.forge.rmta.net.",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "CNAME",
+      "host": "vino",
+      "value": "cname.vercel-dns.com.",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "value": "cname.vercel-dns.com.",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "value": "google-site-verification=qFQBUdBp8v7Pw-zpK63ql1fzgsjjiEOcfqyGsheiD_I",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "value": "v=spf1 include:_spf.google.com include:amazonses.com ~all",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "value": "v=DMARC1; p=quarantine; rua=mailto:danielfhack@gmail.com; fo=1",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "google._domainkey",
+      "value": "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkfTLnfKYzqxPbySlNRhKwQC9xLZK8vJ9wzzQeMgLc4rCkN333gttgdjQzTtHPtkuQiJQl8eyncJiLR1wUo+SdLI0z2x76R2n2eqhvnYSpakO1jqgSCf0OQSWqgB8eTMWm7+LKVb4/boe3zjNvRpn11YRG5RbzoR8r9q+eJ/u9xT0op24fWauTZB9ok2PznYCSzVTa60lwHzwMmyawFH/QolvcDMz1VCxzRod9bIsZqbHnFUbgFehICkjStUHb/11//khBy3MI26p+6ANnaHpEL7zegisRGByfsw4geQQW2/CZc9Pqoh+CtywTAmTmi/ygpakXrvjIp8KDiAsDdMIewIDAQAB",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "value": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDGX/gkcRAq2IwFjMdg9GNvJoCcpmNeh38YPdWXQhmYWHLCY43+yi5KQpyzOqWnP9YUy4SZBRb0nR7NJFZgdXP5xusIvgmsH7ud9g33vR7f5ZKYI59laYWG1BGz5mt8590l86oR8sf+ebf2sjCL/XqWwIErotwgYOGEiDoHhSEipQIDAQAB",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "TXT",
+      "host": "send",
+      "value": "v=spf1 include:amazonses.com ~all",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "value": "SMTP.GOOGLE.COM.",
+      "priority": 1,
+      "ttl": "Automatic"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "value": "feedback-smtp.us-east-1.amazonses.com.",
+      "priority": 10,
+      "ttl": "Automatic"
+    }
+  ]
+}
