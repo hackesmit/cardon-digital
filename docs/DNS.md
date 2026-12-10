@@ -11,7 +11,7 @@ A merge to main deploys both Workers (`cardon-digital`, `cardon-vino`) from
 `finish.sh` through `ops/scripts/cloudflare-deploy.sh` (HQ config
 `ops/config/cloudflare-deploy.json`, bead hq-lpqvp.15). It runs
 `scripts/cf-deploy.sh --brand cardon` then `--brand vino`, then probes
-`https://cardondigital.com/es` and `https://vino.cardondigital.com` for 200.
+`https://cardondigital.com/es` and `https://vino.cardondigital.com/es` for 200 (the bare vino host answers 307 to /es).
 Cardon is not in `vercel-deploy.json`, so a merge no longer touches Vercel. By
 hand: `~/hq/ops/scripts/cloudflare-deploy.sh --rig cardon-digital`.
 
