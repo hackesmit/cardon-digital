@@ -42,6 +42,18 @@ Vercel's `VERCEL=1`.
 - Rate-limit key (lib/contact/rateLimit.ts): on Cloudflare `cf-connecting-ip`,
   which Cloudflare overwrites on every request. `x-vercel-forwarded-for` is a
   caller's own header there and is not read. Off Cloudflare, the reverse.
+- Rate-limit count (lib/contact/edgeLimit.ts, cloudflare/contact-limiter.mjs):
+  the memory window alone does not hold on Workers, where one client is spread
+  over many isolates (23 of 30 rapid posts went through, 2026-12-10). A
+  SQLite-backed Durable Object per client address (binding CONTACT_LIMITER,
+  free plan) counts the same 5 posts per 10 minutes first; the memory window
+  runs after it. Checked live: 429 on the 6th post, Retry-After set. The Workers
+  Rate Limiting binding was tried first and never refused (15 of 15 allowed).
+- Headers on redirects (cloudflare/worker.mjs, lib/security/fill-headers.mjs):
+  OpenNext leaves the next.config headers off middleware and redirects()
+  responses, which Vercel covers. The Worker entry wraps the OpenNext handler
+  and adds any missing header from the build's own `.next/routes-manifest.json`,
+  never replacing one already set.
 - Locale from country (middleware.ts): `cf-ipcountry` on Cloudflare,
   `x-vercel-ip-country` on Vercel.
 - Vercel Web Analytics is not mounted on Cloudflare (its `/_vercel/insights`

@@ -7,6 +7,7 @@
 import handler from "../.open-next/worker.js";
 import manifest from "../.next/routes-manifest.json";
 import { fillHeaders } from "../lib/security/fill-headers.mjs";
+import { hostRedirect } from "./hosts.mjs";
 
 // The contact form's rate-limit object (lib/contact/edgeLimit.ts).
 export { ContactLimiter } from "./contact-limiter.mjs";
@@ -15,10 +16,11 @@ const RULES = manifest.headers ?? [];
 
 export default {
   async fetch(request, env, ctx) {
-    const res = await handler.fetch(request, env, ctx);
+    const url = new URL(request.url);
+    const res = hostRedirect(url) ?? (await handler.fetch(request, env, ctx));
     if (res.status === 101) return res;
     const out = new Response(res.body, res);
-    fillHeaders(out.headers, RULES, new URL(request.url));
+    fillHeaders(out.headers, RULES, url);
     return out;
   },
 };
