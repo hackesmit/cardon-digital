@@ -14,7 +14,8 @@
 // differences it must have are allowed and listed, never hidden:
 //   - X-Robots-Tag noindex on a workers.dev or vercel.app candidate,
 //   - the CSP nonce, which is fresh on every response,
-//   - Content-Type on a redirect (Vercel says text/plain, Cloudflare nothing).
+//   - Content-Type on a redirect (Vercel says text/plain, Cloudflare nothing),
+//   - application/javascript vs text/javascript on a script.
 // Exit 0 when every other field matches, 1 on a difference, 2 on usage.
 
 export const HEADERS = [
@@ -40,6 +41,22 @@ export const FILES = [
 
 export const PROBES = ["/", "/security.txt", "/precios", "/en", "/no-such-page-parity"];
 
+// Static assets, which Cloudflare answers before the Worker runs, so their
+// headers come from the build's _headers file (hq-lpqvp.12). Compared with
+// Cache-Control too. "/_next/static/" stands for the first script each origin
+// links from its own /es page: the hashed names differ between builds.
+export const ASSETS = ["/favicon.ico", "/og.png", "/icon.svg", "/_next/static/"];
+
+/** Cache-Control with the spacing Vercel and Cloudflare write differently made equal. */
+export function normalizeCache(value) {
+  return value == null ? null : value.split(",").map((p) => p.trim().toLowerCase()).filter(Boolean).join(", ");
+}
+
+/** The first /_next/static script an HTML page links. */
+export function firstStaticScript(html) {
+  return (html.match(/\/_next\/static\/[^"']+\.js/) ?? [])[0] ?? null;
+}
+
 /** Header value with the parts that may differ per response made equal. */
 export function normalize(name, value) {
   if (value == null) return null;
@@ -54,6 +71,10 @@ export function normalize(name, value) {
 export function allowed(name, live, cand, candHost, status = 200) {
   // Vercel labels its redirect body text/plain; a redirect body is never read.
   if (name === "content-type" && status >= 300 && status < 400) return true;
+  // A script is application/javascript on Vercel, text/javascript (the RFC
+  // 9239 name) on Cloudflare; browsers treat both alike.
+  const js = (v) => /^(?:application|text)\/javascript\b/.test(v ?? "");
+  if (name === "content-type" && js(live) && js(cand)) return true;
   if (name !== "x-robots-tag") return false;
   const nonCanonical = /(?:^|\.)(?:workers\.dev|vercel\.app)$/.test(candHost);
   return nonCanonical && /noindex/.test(cand ?? "") && !/noindex/.test(live ?? "");
@@ -92,6 +113,7 @@ async function get(origin, path) {
   const res = await fetch(origin + path, { redirect: "manual", headers: { "user-agent": "cardon-parity/1" } });
   const headers = {};
   for (const h of HEADERS) headers[h] = normalize(h, res.headers.get(h));
+  headers["cache-control"] = normalizeCache(res.headers.get("cache-control"));
   const loc = res.headers.get("location");
   const body = await res.text();
   return {
@@ -125,12 +147,28 @@ async function main() {
   }
   const paths = [...new Set([...pages, ...linked, ...FILES, ...PROBES])];
 
+  const scripts = {};
+  for (const o of [live, cand]) scripts[o] = firstStaticScript(await (await fetch(o + "/es")).text());
+
   const rows = [];
   let bad = 0;
-  for (const path of paths) {
-    const [a, b] = await Promise.all([get(live, path), get(cand, path)]);
+  for (const path of [...paths, ...ASSETS]) {
+    const asset = ASSETS.includes(path) && !paths.includes(path);
+    const hashed = path === "/_next/static/";
+    if (hashed && (!scripts[live] || !scripts[cand])) {
+      bad++;
+      rows.push({ path, status: 0, ok: false, diffs: ["no /_next/static script linked from /es"], notes: [] });
+      continue;
+    }
+    const [a, b] = await Promise.all([
+      get(live, hashed ? scripts[live] : path),
+      get(cand, hashed ? scripts[cand] : path),
+    ]);
     const diffs = [];
     const notes = [];
+    if (asset && a.headers["cache-control"] !== b.headers["cache-control"]) {
+      diffs.push(`cache-control: ${clip(a.headers["cache-control"])} vs ${clip(b.headers["cache-control"])}`);
+    }
     if (a.status !== b.status) diffs.push(`status ${a.status} vs ${b.status}`);
     if (a.location !== b.location) diffs.push(`location ${a.location} vs ${b.location}`);
     // A redirect to the live host itself is the same target from either host.

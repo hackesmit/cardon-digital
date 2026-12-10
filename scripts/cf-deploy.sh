@@ -82,6 +82,9 @@ if [ "$build" = 1 ]; then
   rm -rf .next .open-next
   npx opennextjs-cloudflare build || die 1 "build failed"
 fi
+# Static assets skip the Worker, so their headers come from a _headers file
+# (cloudflare/asset-headers.mjs). Written on --skip-build too.
+node scripts/cf-asset-headers.mjs || die 1 "could not write the asset _headers"
 
 secrets_json() {
   jq -n --arg k "$RESEND_API_KEY" --arg f "$CONTACT_FROM" --arg t "$CONTACT_TO" \

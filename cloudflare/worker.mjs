@@ -6,8 +6,14 @@
 // @ts-nocheck
 import handler from "../.open-next/worker.js";
 import manifest from "../.next/routes-manifest.json";
+import serverFiles from "../.next/required-server-files.json";
 import { fillHeaders } from "../lib/security/fill-headers.mjs";
 import { hostRedirect } from "./hosts.mjs";
+import { assertCloudflareBuild } from "./build-guard.mjs";
+
+// A build without DEPLOY_TARGET=cloudflare would trust a forgeable client
+// address header; throwing here makes Cloudflare reject the upload.
+assertCloudflareBuild(serverFiles);
 
 // The contact form's rate-limit object (lib/contact/edgeLimit.ts).
 export { ContactLimiter } from "./contact-limiter.mjs";

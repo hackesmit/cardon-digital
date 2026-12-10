@@ -48,3 +48,22 @@ test("sameSiteLinks keeps same-host page paths only", () => {
     '<a href="https://other.example/x">c</a><a href="/og.png">d</a><a href="#top">e</a>';
   assert.deepEqual(sameSiteLinks(html, "https://v.example"), ["/es/precios", "/en"]);
 });
+
+test("normalizeCache makes Vercel and Cloudflare spacing equal", async () => {
+  const { normalizeCache } = await import("./cf-parity.mjs");
+  assert.equal(normalizeCache("public,max-age=31536000,immutable"), normalizeCache("public, max-age=31536000, immutable"));
+  assert.notEqual(normalizeCache("public, max-age=0, must-revalidate"), normalizeCache("public,max-age=31536000,immutable"));
+  assert.equal(normalizeCache(null), null);
+});
+
+test("firstStaticScript takes the first hashed script path", async () => {
+  const { firstStaticScript } = await import("./cf-parity.mjs");
+  assert.equal(firstStaticScript('<script src="/_next/static/chunks/a-1.js"></script><script src="/_next/static/b.js">'), "/_next/static/chunks/a-1.js");
+  assert.equal(firstStaticScript("<p>none</p>"), null);
+});
+
+test("allowed treats the two JavaScript content types alike, nothing else", () => {
+  assert.equal(allowed("content-type", "application/javascript; charset=utf-8", "text/javascript", "cardondigital.com"), true);
+  assert.equal(allowed("content-type", "application/javascript", "text/html", "cardondigital.com"), false);
+  assert.equal(allowed("content-type", "text/html", "text/plain", "cardondigital.com"), false);
+});

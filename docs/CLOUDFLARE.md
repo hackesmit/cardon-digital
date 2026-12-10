@@ -54,6 +54,20 @@ Vercel's `VERCEL=1`.
   responses, which Vercel covers. The Worker entry wraps the OpenNext handler
   and adds any missing header from the build's own `.next/routes-manifest.json`,
   never replacing one already set.
+- Headers on static assets (cloudflare/asset-headers.mjs,
+  scripts/cf-asset-headers.mjs): Cloudflare answers public/ files and
+  /_next/static before the Worker runs, so fillHeaders never sees them.
+  cf-deploy.sh writes `.open-next/assets/_headers` from the routes manifest
+  after the build: the next.config headers on every asset, noindex on
+  workers.dev, and a year immutable on /_next/static, as Vercel sends. A
+  manifest rule it cannot translate stops the deploy. cf-parity.mjs probes
+  /favicon.ico, /og.png, /icon.svg and one /_next/static script, Cache-Control
+  included (hq-lpqvp.12).
+- Build guard (cloudflare/build-guard.mjs): DEPLOY_TARGET is inlined at build,
+  and a build without it would skip the Durable Object limit and trust the
+  forgeable x-vercel-forwarded-for. The Worker entry checks the build's
+  .next/required-server-files.json at load and throws, so Cloudflare rejects
+  the upload (code 10021, checked 2026-12-10). Build with cf-deploy.sh.
 - Locale from country (middleware.ts): `cf-ipcountry` on Cloudflare,
   `x-vercel-ip-country` on Vercel.
 - Vercel Web Analytics is not mounted on Cloudflare (its `/_vercel/insights`
