@@ -5,10 +5,10 @@
  * mostly lands on one warm instance, so it holds (5 posts, then 429). On
  * Cloudflare the same client is spread over many isolates and the count
  * barely builds: measured 2026-12-10, 23 of 30 rapid posts went through. The
- * Workers Rate Limiting binding CONTACT_LIMIT (wrangler.jsonc: 5 per 60 s per
- * key, counted per Cloudflare location, free plan) is checked first there; the
- * memory limiter still runs after it, so its 10 minute window applies inside
- * an isolate as before.
+ * Workers Rate Limiting binding was tried first and never refused on this
+ * account (15 of 15 allowed), so the count lives in a Durable Object, one per
+ * client address (cloudflare/contact-limiter.mjs), with the memory limiter's
+ * own numbers. The memory limiter still runs after it.
  *
  * Off Cloudflare this answers allowed without touching anything. If the
  * binding is missing or throws, it also answers allowed and logs: the memory
@@ -16,32 +16,40 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { platform, type Platform } from "@/lib/platform";
+import { RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS, type RateLimitVerdict } from "./rateLimit";
 
-export type RateLimitBinding = { limit(options: { key: string }): Promise<{ success: boolean }> };
+/** What the route needs from the Durable Object: one counted hit. */
+export type EdgeLimiter = (key: string, max: number, windowMs: number) => Promise<RateLimitVerdict>;
 
-/** The binding's window, for Retry-After. */
-export const EDGE_LIMIT_PERIOD_S = 60;
+type Namespace = {
+  idFromName(name: string): unknown;
+  get(id: unknown): { hit(max: number, windowMs: number): Promise<RateLimitVerdict> };
+};
 
-function binding(): RateLimitBinding | undefined {
+function durableObject(): EdgeLimiter | undefined {
   const env = getCloudflareContext().env as unknown as Record<string, unknown>;
-  return env.CONTACT_LIMIT as RateLimitBinding | undefined;
+  const ns = env.CONTACT_LIMITER as Namespace | undefined;
+  if (!ns) return undefined;
+  return (key, max, windowMs) => ns.get(ns.idFromName(key)).hit(max, windowMs);
 }
 
-export async function edgeAllowed(
+const ALLOWED: RateLimitVerdict = { allowed: true, retryAfter: 0 };
+
+export async function edgeHit(
   key: string,
   on: Platform = platform(),
-  limiter: () => RateLimitBinding | undefined = binding,
-): Promise<boolean> {
-  if (on !== "cloudflare") return true;
+  limiter: () => EdgeLimiter | undefined = durableObject,
+): Promise<RateLimitVerdict> {
+  if (on !== "cloudflare") return ALLOWED;
   try {
-    const b = limiter();
-    if (!b) {
-      console.error("[contact] CONTACT_LIMIT binding missing; memory limiter only");
-      return true;
+    const hit = limiter();
+    if (!hit) {
+      console.error("[contact] CONTACT_LIMITER binding missing; memory limiter only");
+      return ALLOWED;
     }
-    return (await b.limit({ key })).success;
+    return await hit(key, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
   } catch (err) {
     console.error("[contact] edge rate limit failed; memory limiter only", String(err));
-    return true;
+    return ALLOWED;
   }
 }

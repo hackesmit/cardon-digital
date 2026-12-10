@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 // The edge limiter refuses; the route must answer 429 before it reads or
 // sends anything (hq-lpqvp.6).
-vi.mock("@/lib/contact/edgeLimit", () => ({ EDGE_LIMIT_PERIOD_S: 60, edgeAllowed: vi.fn(async () => false) }));
+vi.mock("@/lib/contact/edgeLimit", () => ({
+  edgeHit: vi.fn(async () => ({ allowed: false, retryAfter: 540 })),
+}));
 const deliver = vi.fn();
 vi.mock("@/lib/contact/mail", async (orig) => ({ ...(await orig<object>()), deliver }));
 
@@ -17,7 +19,7 @@ describe("POST /api/contact on a refused edge limit", () => {
       }),
     );
     expect(res.status).toBe(429);
-    expect(res.headers.get("retry-after")).toBe("60");
+    expect(res.headers.get("retry-after")).toBe("540");
     expect(await res.json()).toEqual({ ok: false, error: "rate_limited" });
     expect(deliver).not.toHaveBeenCalled();
   });

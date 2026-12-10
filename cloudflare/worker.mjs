@@ -8,6 +8,9 @@ import handler from "../.open-next/worker.js";
 import manifest from "../.next/routes-manifest.json";
 import { fillHeaders } from "../lib/security/fill-headers.mjs";
 
+// The contact form's rate-limit object (lib/contact/edgeLimit.ts).
+export { ContactLimiter } from "./contact-limiter.mjs";
+
 const RULES = manifest.headers ?? [];
 
 export default {
