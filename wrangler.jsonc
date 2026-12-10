@@ -15,6 +15,9 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "vars": { "DEPLOY_TARGET": "cloudflare" },
+  // Contact form limit, 5 posts per 60 s per client address and location
+  // (lib/contact/edgeLimit.ts). Bindings are not inherited by env vino.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "env": {
     "vino": {
       "name": "cardon-vino",
@@ -22,7 +25,8 @@
       "workers_dev": true,
       "preview_urls": false,
       "observability": { "enabled": true },
-      "vars": { "DEPLOY_TARGET": "cloudflare" }
+      "vars": { "DEPLOY_TARGET": "cloudflare" },
+      "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
     }
   }
 }

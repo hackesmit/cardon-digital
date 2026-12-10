@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allowed, normalize, seoFacts } from "./cf-parity.mjs";
+import { allowed, normalize, sameSiteLinks, seoFacts } from "./cf-parity.mjs";
 
 test("normalize blanks the CSP nonce and nothing else", () => {
   const a = normalize("content-security-policy", "script-src 'self' 'nonce-abc123=='; img-src 'self'");
@@ -36,4 +36,15 @@ test("seoFacts compares rendered JSON-LD tags, not payload mentions", () => {
   const b = seoFacts(tag.replace('nonce="a"', 'nonce="b"'));
   assert.equal(a.jsonLd, b.jsonLd);
   assert.notEqual(a.jsonLd, seoFacts(tag.replace("Service", "FAQPage")).jsonLd);
+});
+
+test("allowed accepts a Content-Type difference on a redirect only", () => {
+  assert.equal(allowed("content-type", "text/plain", null, "cardondigital.com", 307), true);
+  assert.equal(allowed("content-type", "text/html", "text/plain", "cardondigital.com", 200), false);
+});
+
+test("sameSiteLinks keeps same-host page paths only", () => {
+  const html = '<a href="/es/precios">a</a><a class="x" href="https://v.example/en">b</a>' +
+    '<a href="https://other.example/x">c</a><a href="/og.png">d</a><a href="#top">e</a>';
+  assert.deepEqual(sameSiteLinks(html, "https://v.example"), ["/es/precios", "/en"]);
 });
