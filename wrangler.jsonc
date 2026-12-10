@@ -1,0 +1,28 @@
+// Cloudflare Workers config for cardondigital.com and its wine division
+// (bead hq-lpqvp.6, docs/CLOUDFLARE.md). One codebase, two Workers: the
+// default is cardon-digital; the wine build deploys with --env vino.
+// Secrets (RESEND_API_KEY, CONTACT_FROM, CONTACT_TO) are never written here:
+// scripts/cf-deploy.sh puts them with wrangler secret.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "cloudflare/worker.mjs",
+  "name": "cardon-digital",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cardon-digital" }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": { "DEPLOY_TARGET": "cloudflare" },
+  "env": {
+    "vino": {
+      "name": "cardon-vino",
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cardon-vino" }],
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": { "enabled": true },
+      "vars": { "DEPLOY_TARGET": "cloudflare" }
+    }
+  }
+}

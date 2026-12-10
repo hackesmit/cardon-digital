@@ -103,6 +103,7 @@ describe("indexing", () => {
     const re = new RegExp(`^${host!.has![0].value}$`);
     expect(re.test("cardon-vino.vercel.app")).toBe(true);
     expect(re.test("cardon-vino-git-main-x.vercel.app")).toBe(true);
+    expect(re.test("cardon-vino.danielfhack.workers.dev")).toBe(true);
     expect(re.test("vino.example")).toBe(false);
     expect(re.test("cardondigital.com")).toBe(false);
   });

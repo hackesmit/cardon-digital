@@ -59,3 +59,18 @@ describe("SiteShell measurement", () => {
     expect(html).toContain("googletagmanager");
   });
 });
+
+describe("SiteShell on Cloudflare (hq-lpqvp.6)", () => {
+  it("mounts no Vercel visit count, whose endpoints do not exist there", async () => {
+    consent = undefined;
+    const previous = process.env.DEPLOY_TARGET;
+    process.env.DEPLOY_TARGET = "cloudflare";
+    try {
+      const html = await shell();
+      expect(html).not.toContain("data-visit-count");
+    } finally {
+      if (previous === undefined) delete process.env.DEPLOY_TARGET;
+      else process.env.DEPLOY_TARGET = previous;
+    }
+  });
+});

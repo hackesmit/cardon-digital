@@ -217,3 +217,25 @@ describe("middleware: content security policy", () => {
     expect(res.headers.get(REPORT_ONLY)).toBeNull();
   });
 });
+
+describe("middleware: the geo header on Cloudflare (hq-lpqvp.6)", () => {
+  function cf(path: string, headers: Record<string, string>) {
+    return new NextRequest(ORIGIN + path, { headers: new Headers(headers) });
+  }
+
+  it("reads cf-ipcountry there and ignores a caller's x-vercel-ip-country", async () => {
+    const previous = process.env.DEPLOY_TARGET;
+    process.env.DEPLOY_TARGET = "cloudflare";
+    try {
+      expect(landing(await middleware(cf("/precios", { "cf-ipcountry": "US" }))).path).toBe(
+        localePath("en", "/precios"),
+      );
+      expect(
+        landing(await middleware(cf("/precios", { "cf-ipcountry": "MX", "x-vercel-ip-country": "US" }))).path,
+      ).toBe(localePath("es", "/precios"));
+    } finally {
+      if (previous === undefined) delete process.env.DEPLOY_TARGET;
+      else process.env.DEPLOY_TARGET = previous;
+    }
+  });
+});

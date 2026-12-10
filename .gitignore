@@ -19,3 +19,9 @@ LAUNCH.md
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Cloudflare build output and local secrets (hq-lpqvp.6)
+.open-next/
+.wrangler/
+.dev.vars*
+.env.cloudflare*
