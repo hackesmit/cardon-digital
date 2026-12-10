@@ -5,6 +5,16 @@ Danielfhack@gmail.com's Account, zone id `a495b65e5564751d402c3e7f5d884420`,
 nameservers `chip.ns.cloudflare.com` and `thea.ns.cloudflare.com`. Namecheap
 stays the registrar (login: ops/reference/credentials-map.md in HQ).
 
+## Deploys
+
+A merge to main deploys both Workers (`cardon-digital`, `cardon-vino`) from
+`finish.sh` through `ops/scripts/cloudflare-deploy.sh` (HQ config
+`ops/config/cloudflare-deploy.json`, bead hq-lpqvp.15). It runs
+`scripts/cf-deploy.sh --brand cardon` then `--brand vino`, then probes
+`https://cardondigital.com/es` and `https://vino.cardondigital.com` for 200.
+Cardon is not in `vercel-deploy.json`, so a merge no longer touches Vercel. By
+hand: `~/hq/ops/scripts/cloudflare-deploy.sh --rig cardon-digital`.
+
 ## Who serves what
 
 | Name | Served by | Record |
