@@ -63,6 +63,14 @@ Vercel's `VERCEL=1`.
   manifest rule it cannot translate stops the deploy. cf-parity.mjs probes
   /favicon.ico, /og.png, /icon.svg and one /_next/static script, Cache-Control
   included (hq-lpqvp.12).
+- Rewrites over static assets (cloudflare/shadowed-assets.mjs,
+  scripts/cf-unshadow.mjs): a beforeFiles rewrite cannot win over a file in
+  `.open-next/assets` either, so the wine build served Cardon's /og.png,
+  /favicon.ico, /icon.svg and /apple-icon.png. cf-deploy.sh removes every file
+  a beforeFiles rewrite in the build's routes manifest replaces, and the Worker
+  answers it with the wine art, as on Vercel. A Cardon build has no such
+  rewrite and removes nothing. `node scripts/vino-art-check.mjs` compares the
+  live root paths with their /brand-art files (hq-lpqvp.17).
 - Build guard (cloudflare/build-guard.mjs): DEPLOY_TARGET is inlined at build,
   and a build without it would skip the Durable Object limit and trust the
   forgeable x-vercel-forwarded-for. The Worker entry checks the build's
