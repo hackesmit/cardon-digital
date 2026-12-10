@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readBoundedText } from "@/lib/contact/body";
 import { clientKey, hit } from "@/lib/contact/rateLimit";
+import { edgeHit } from "@/lib/contact/edgeLimit";
 import { buildEmail, deliver, redactLead } from "@/lib/contact/mail";
 import { MAX_BODY_BYTES, validateSubmission } from "@/lib/contact/validate";
 
@@ -12,7 +13,8 @@ import { MAX_BODY_BYTES, validateSubmission } from "@/lib/contact/validate";
  *
  *   1. content type, which is also what closes the cross-origin form path
  *   2. body size, from the declared length and again as the stream is read
- *   3. per address rate limit
+ *   3. per address rate limit (on Cloudflare a Durable Object first,
+ *      lib/contact/edgeLimit.ts, then the memory window)
  *   4. JSON parse
  *   5. field validation, which is also the header injection gate
  *   6. honeypot, answered with success so a bot learns nothing
@@ -46,7 +48,8 @@ export async function POST(req: Request) {
   }
 
   const key = clientKey(req.headers);
-  const verdict = hit(key);
+  const edge = await edgeHit(key);
+  const verdict = edge.allowed ? hit(key) : edge;
   if (!verdict.allowed) {
     return NextResponse.json(
       { ok: false, error: "rate_limited" },

@@ -12,6 +12,7 @@ import TitlePaint from "@/components/site/TitlePaint";
 import LandingSource from "@/components/site/LandingSource";
 import VisitCount from "@/components/site/VisitCount";
 import { modeScript } from "@/lib/site/modeScript";
+import { platform } from "@/lib/platform";
 
 /**
  * The whole document: html with the locale lang attribute, the pre-paint mode
@@ -49,7 +50,9 @@ export default function SiteShell({
             {children}
             <Footer locale={locale} />
             <LandingSource />
-            <VisitCount />
+            {/* Vercel Web Analytics only exists on Vercel: on Cloudflare its
+                /_vercel/insights endpoints are 404s (hq-lpqvp.6). */}
+            {platform() !== "cloudflare" && <VisitCount />}
             <ConsentGate />
           </LocaleProvider>
         </SiteTransitions>

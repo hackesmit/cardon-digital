@@ -49,6 +49,9 @@ export const VINO_ART_REWRITES = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The host this build is for (lib/platform.ts): scripts/cf-deploy.sh sets
+  // DEPLOY_TARGET=cloudflare; Vercel builds leave it empty.
+  env: { DEPLOY_TARGET: process.env.DEPLOY_TARGET ?? "" },
   async headers() {
     const headers = [...securityHeaders];
     // A preview deployment must never be indexed in place of the real domain,
@@ -58,12 +61,12 @@ const nextConfig = {
     }
     return [
       { source: "/:path*", headers },
-      // A vercel.app address is never the canonical site, whatever the
-      // environment and the configured domain say, files included
-      // (cross-vendor review round 1).
+      // A vercel.app or workers.dev address is never the canonical site,
+      // whatever the environment and the configured domain say, files
+      // included (cross-vendor review round 1; workers.dev since hq-lpqvp.6).
       {
         source: "/:path*",
-        has: [{ type: "host", value: "(?:.+\\.)?vercel\\.app" }],
+        has: [{ type: "host", value: "(?:.+\\.)?(?:vercel\\.app|workers\\.dev)" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

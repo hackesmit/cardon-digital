@@ -10,6 +10,8 @@
  * replace.
  */
 
+import { platform, type Platform } from "@/lib/platform";
+
 export type RateLimitVerdict = {
   allowed: boolean;
   /** Seconds until the window resets, for the Retry-After header. */
@@ -84,11 +86,22 @@ export function reset(): void {
  * A direct caller with no proxy in front of it can still forge the whole
  * header. Nothing readable from a Request object fixes that; a self-host
  * would have to take the key from the connection instead.
+ *
+ * On Cloudflare (bead hq-lpqvp.6) the trusted value is cf-connecting-ip,
+ * which Cloudflare overwrites on every request, and x-vercel-forwarded-for is
+ * NOT read: there it is just a header the caller wrote, and rotating it would
+ * walk past this limiter. Off Cloudflare the reverse holds, so cf-connecting-ip
+ * is read only there.
  */
-export function clientKey(headers: Headers): string {
+export function clientKey(headers: Headers, on: Platform = platform()): string {
   // Written by the platform, not by the caller. This is the trusted path.
-  const vercel = firstEntry(headers.get("x-vercel-forwarded-for"));
-  if (vercel) return vercel;
+  if (on === "cloudflare") {
+    const cf = headers.get("cf-connecting-ip")?.trim();
+    if (cf) return cf;
+  } else {
+    const vercel = firstEntry(headers.get("x-vercel-forwarded-for"));
+    if (vercel) return vercel;
+  }
 
   // Nearest hop, not the caller's own first entry. See the note above.
   const nearestHop = lastEntry(headers.get("x-forwarded-for"));

@@ -11,6 +11,7 @@ import {
 import { BRAND, cleanPath, servesPath } from "@/lib/brand";
 import { movedRoute, retiredRoute } from "@/lib/routes";
 import { buildCsp, cspHeaderName, inlineHashes, newNonce } from "@/lib/security/csp";
+import { countryHeader } from "@/lib/platform";
 
 /* Four jobs in one pass.
    1. Locale routing. Every page lives under /es or /en. A cardon-locale cookie
@@ -67,10 +68,11 @@ async function page(req: NextRequest, rewrite?: URL) {
 }
 
 /** The visitor's locale when the path carries none: a cardon-locale cookie is
-    a choice and wins, otherwise the Vercel geo header decides. */
+    a choice and wins, otherwise the serving platform's own geo header decides
+    (cf-ipcountry on Cloudflare, x-vercel-ip-country on Vercel; lib/platform.ts). */
 function chosenLocale(req: NextRequest) {
   const cookie = req.cookies.get(LOCALE_COOKIE)?.value;
-  return isLocale(cookie) ? cookie : localeFromCountry(req.headers.get("x-vercel-ip-country"));
+  return isLocale(cookie) ? cookie : localeFromCountry(req.headers.get(countryHeader()));
 }
 
 export async function middleware(req: NextRequest) {
