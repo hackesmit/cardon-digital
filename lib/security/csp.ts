@@ -29,8 +29,9 @@ import { modeScript } from "@/lib/site/modeScript";
  * Security Policy").
  * Production never gets them.
  *
- * The policy ships as Report-Only (violations are logged, nothing is blocked)
- * until CSP_ENFORCE=1 is set on the Vercel environment.
+ * The policy is Report-Only (violations are logged, nothing is blocked) unless
+ * CSP_ENFORCE=1 is set at run time. The cardondigital.com Worker sets it in
+ * wrangler.jsonc (hq-fnhrj.14); the wine Worker does not yet.
  */
 
 const GOOGLE_SCRIPT = [
