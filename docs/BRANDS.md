@@ -160,6 +160,11 @@ pass the wine pages in `PAGES`:
     PAGES=/es,/en,/es/software,/es/precios,/es/contacto,/es/demos,/es/industries/winery,/es/work/monte-xanic,/en/about,/es/privacy,/es/no-existe \
       node csp-proof.mjs http://localhost:3918
 
+The wine brand has no analytics id yet, so it has no consent banner to accept:
+add `NO_TAG=1`, which requires no banner and no Google request. Its live
+sitemap is empty while it is noindex, so take the pages from the routes it
+serves (`VINO_ROUTES`, lib/brand.ts, plus the guides), never from the sitemap.
+
 ## The two Vercel projects
 
 Both build from github.com/hackesmit/cardon-digital, branch `main`.

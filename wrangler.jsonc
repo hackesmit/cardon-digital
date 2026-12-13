@@ -15,7 +15,7 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   // CSP_ENFORCE=1 makes the CSP block instead of report (lib/security/csp.ts,
-  // hq-fnhrj.14). Vars are not inherited: env vino stays Report-Only.
+  // hq-fnhrj.14). Vars are not inherited, so env vino repeats it (hq-fnhrj.25).
   "vars": { "DEPLOY_TARGET": "cloudflare", "CSP_ENFORCE": "1" },
   // Contact form limit: one Durable Object per client address, 5 posts per
   // 10 minutes (cloudflare/contact-limiter.mjs, lib/contact/edgeLimit.ts).
@@ -29,7 +29,7 @@
       "workers_dev": true,
       "preview_urls": false,
       "observability": { "enabled": true },
-      "vars": { "DEPLOY_TARGET": "cloudflare" },
+      "vars": { "DEPLOY_TARGET": "cloudflare", "CSP_ENFORCE": "1" },
       "durable_objects": { "bindings": [{ "name": "CONTACT_LIMITER", "class_name": "ContactLimiter" }] },
       "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactLimiter"] }]
     }

@@ -82,11 +82,11 @@ Vercel's `VERCEL=1`.
   endpoints do not exist there). GA4 with consent is unchanged. A cookie-free
   visit count on Cloudflare is open follow-up work.
 - CSP enforcement: `CSP_ENFORCE` is a run-time var in `wrangler.jsonc`. It is
-  "1" on cardon-digital, so the policy blocks, and unset on cardon-vino, which
-  stays Report-Only. Before adding a Google Ads id, an embed or any third-party
+  "1" on both Workers, so the policy blocks; vars are not inherited, so env
+  vino carries its own. Before adding a Google Ads id, an embed or any third-party
   script, run `lib/security/proof/csp-proof.mjs` with it: an unlisted host is
   now blocked, not just reported. To go back, remove the var and deploy
-  (hq-fnhrj.14).
+  (hq-fnhrj.14, hq-fnhrj.25).
 - `*.workers.dev` is noindex like `*.vercel.app`.
 
 ## Deploy

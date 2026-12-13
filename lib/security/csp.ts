@@ -30,8 +30,8 @@ import { modeScript } from "@/lib/site/modeScript";
  * Production never gets them.
  *
  * The policy is Report-Only (violations are logged, nothing is blocked) unless
- * CSP_ENFORCE=1 is set at run time. The cardondigital.com Worker sets it in
- * wrangler.jsonc (hq-fnhrj.14); the wine Worker does not yet.
+ * CSP_ENFORCE=1 is set at run time. Both Workers set it in wrangler.jsonc
+ * (cardondigital.com hq-fnhrj.14, the wine brand hq-fnhrj.25).
  */
 
 const GOOGLE_SCRIPT = [
