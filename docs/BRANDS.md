@@ -157,13 +157,20 @@ headers. Prove a change with `lib/security/proof/csp-proof.mjs` against a
 build of each brand. The script's default page list is cardon's; for vino
 pass the wine pages in `PAGES`:
 
-    PAGES=/es,/en,/es/software,/es/precios,/es/contacto,/es/demos,/es/industries/winery,/es/work/monte-xanic,/en/about,/es/privacy,/es/no-existe \
+    PAGES=/es,/en,/es/software,/es/precios,/es/contacto,/es/demos,/es/industries/winery,/es/work/monte-xanic,/en/about,/es/privacy,/es/no-existe:404 \
       node csp-proof.mjs http://localhost:3918
 
 The wine brand has no analytics id yet, so it has no consent banner to accept:
 add `NO_TAG=1`, which requires no banner and no Google request. Its live
 sitemap is empty while it is noindex, so take the pages from the routes it
 serves (`VINO_ROUTES`, lib/brand.ts, plus the guides), never from the sitemap.
+Leave out `/demo`: it answers 200, then sends the browser to
+demo.cardondigital.com, a different site whose own CSP blocks the
+Cloudflare beacon, so the violations it reports are not this brand's.
+
+The script fails on a page with no CSP header, on one that ends on another
+origin, and on any status but 200. Add `:<status>` to a page meant to answer
+something else, as `/es/no-existe:404` does above.
 
 ## The two Vercel projects
 
