@@ -49,6 +49,7 @@ export default async function PrivacyPage(props: Params) {
           ))}
         </ul>
         <p>{d.measureWithdraw}</p>
+        {BRAND.id !== "vino" && <p>{d.tracking}</p>}
 
         <h2>{d.deviceH}</h2>
         <p>{d.deviceBody}</p>
@@ -59,11 +60,18 @@ export default async function PrivacyPage(props: Params) {
         <h2>{d.hostingH}</h2>
         <p>{d.hostingBody}</p>
 
+        <h2>{d.transfersH}</h2>
+        <p>{d.transfers}</p>
+
         <h2>{d.clientH}</h2>
         <p>{d.clientBody}</p>
 
         <h2>{d.rightsH}</h2>
         <p>{d.rightsBody}</p>
+
+        <h2>{d.procedureH}</h2>
+        <p>{d.procedure}</p>
+        <p>{d.timing}</p>
 
         <h2>{d.contactHeading}</h2>
         <p>
