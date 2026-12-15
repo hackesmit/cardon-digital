@@ -93,6 +93,14 @@ describe.each(locales)("home (%s) in the AEO program", (locale) => {
     expect(d.meta.title).toContain("Cardon");
   });
 
+  it("says security is one more capability, with only the real small deliverables and no overclaim", () => {
+    const line = d.services.securityLine;
+    expect(line).toMatch(/SPF/);
+    expect(line).toMatch(/DMARC/);
+    expect(line).not.toMatch(/pentest|penetration|certif|24\/7|expert|ISO|SOC/i);
+    expect(d.meta.description).toMatch(/cyber|ciberseguridad/i);
+  });
+
   it("opens the meta description with the answer, names Ensenada and the AI answers check", () => {
     expect(d.meta.description.startsWith("Cardon Digital "), d.meta.description).toBe(true);
     expect(d.meta.description).toContain("Ensenada");

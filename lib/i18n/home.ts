@@ -33,7 +33,7 @@ const en = {
   meta: {
     title: "Websites, ads and software in Ensenada | Cardon Digital",
     description:
-      "Cardon Digital builds websites, Google Ads and custom software for owner-run businesses in Ensenada and Baja California, with sites ready for ChatGPT and Google to cite. Prices published, a free diagnostic, and everything we build stays in your name.",
+      "Cardon Digital builds websites, Google Ads and custom software for owner-run businesses in Ensenada and Baja California, with sites ready for ChatGPT and Google to cite, plus basic cyber security work. Prices published, a free diagnostic, and everything we build stays in your name.",
   },
   hero: {
     aria: "Introduction",
@@ -98,6 +98,7 @@ const en = {
       },
     ],
     arcLine: "Each one works on its own. Together, your business is in the digital era end to end: you get found, you connect with your clients, and the work runs itself.",
+    securityLine: "We also do security work: hardening a site (HTTPS, security headers, SPF and DMARC mail records), moving safely off old or hacked hosting, cleaning up access and passwords, and setting up backups.",
   },
   /** The one line that sends a winery to the wine brand; the brand name is read from lib/brand.ts. */
   wine: {
@@ -272,7 +273,7 @@ const es: typeof en = {
   meta: {
     title: "Sitios web, anuncios y software en Ensenada | Cardon",
     description:
-      "Cardon Digital hace sitios web, anuncios en Google y software a la medida para negocios en Ensenada y Baja California, con sitios listos para que ChatGPT y Google los citen. Precios publicados en pesos, un diagnóstico sin costo, y todo lo que construimos queda a su nombre.",
+      "Cardon Digital hace sitios web, anuncios en Google y software a la medida para negocios en Ensenada y Baja California, con sitios listos para que ChatGPT y Google los citen, y trabajo básico de ciberseguridad. Precios publicados en pesos, un diagnóstico sin costo, y todo lo que construimos queda a su nombre.",
   },
   hero: {
     aria: "Presentación",
@@ -337,6 +338,7 @@ const es: typeof en = {
       },
     ],
     arcLine: "Cada uno funciona por sí solo. Juntos, su negocio entra a la era digital de principio a fin: lo encuentran, le escriben y el trabajo se hace solo.",
+    securityLine: "También hacemos trabajo de seguridad: proteger un sitio (HTTPS, encabezados de seguridad, registros SPF y DMARC del correo), migrarlo con seguridad desde un hosting viejo o hackeado, ordenar accesos y contraseñas, y configurar respaldos.",
   },
   wine: {
     lead: "Software para vinícolas:",

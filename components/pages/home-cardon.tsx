@@ -230,6 +230,7 @@ export default async function Home(props: Params) {
           </div>
 
           <p className="svc-arc">{d.services.arcLine}</p>
+          <p className="svc-arc svc-security">{d.services.securityLine}</p>
 
           {/* The one link to the wine brand (bead hq-3f6ut.3): its name read
               from lib/brand.ts, its own domain once that is set.
