@@ -142,10 +142,14 @@ export default function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    // Lock body, never html: with html at overflow hidden, body's own
+    // overflow-x (globals.css) stops passing to the viewport, body becomes the
+    // sticky header's scroll container, and after a scroll the header and the
+    // menu open off screen (bead hq-yxofe).
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.documentElement.style.overflow = prev;
+      document.body.style.overflow = prev;
     };
   }, [open]);
 
