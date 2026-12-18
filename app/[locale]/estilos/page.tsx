@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/site/Link";
 import Reveal from "@/components/site/Reveal";
 import Field, { type FieldPalette } from "@/components/site/field/Field";
+import TitlePaint from "@/components/site/TitlePaint";
 import SceneMedia from "@/components/pages/estilos/SceneMedia";
 import { SCENE_KEYS, sceneLayers } from "@/components/pages/estilos/sceneMedia";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
@@ -126,6 +127,7 @@ export default async function EstilosPage(props: Params) {
       <span id="top" />
 
       <section className="hero est-hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy est-hero-copy">

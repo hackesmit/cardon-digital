@@ -5,6 +5,7 @@ import { DEMO_HOST, demoHref, demoIsLive } from "@/lib/demo";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { demoCardKeys, demosIndex, demosIndexFaq } from "@/lib/i18n/demos-index";
 import Faq from "@/components/site/Faq";
+import TitlePaint from "@/components/site/TitlePaint";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { rich } from "@/lib/i18n/rich";
 import { site } from "@/lib/i18n/site";
@@ -73,6 +74,7 @@ export default async function DemosPage(props: Params) {
 
       {/* ============================ HERO ============================ */}
       <section className="hero" aria-labelledby="demos-title">
+        <TitlePaint />
         <div className="container">
           <div className="hero-copy">
             <p className="eyebrow">{d.hero.eyebrow}</p>

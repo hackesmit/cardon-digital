@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import ContactDoors from "@/components/contact/ContactDoors";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactMail from "@/components/contact/ContactMail";
@@ -51,6 +52,7 @@ export default async function ContactPage(props: Params) {
   return (
     <main id="main" className="pg-contacto">
       <section className="hero" aria-labelledby="contact-title">
+        <TitlePaint />
         <div className="container">
           <div className="hero-grid">
           <div className="hero-copy">

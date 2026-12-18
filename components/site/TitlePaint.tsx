@@ -16,6 +16,13 @@ import { useEffect } from "react";
  * effect class when the fill ends, so the title is ordinary text again and
  * follows the mode toggle.
  *
+ * Mount it inside the hero it paints, never in the shell. loading.tsx puts
+ * every page in a Suspense boundary of its own, which React hydrates after the
+ * shell, so from the shell this rewrote the h1 while the page was still server
+ * HTML: React found spans where it expected text, threw error 418 and rendered
+ * the whole page again (hq-c09e4). An effect inside the boundary runs only once
+ * that boundary has hydrated. TitlePaint.test.tsx holds both halves.
+ *
  * Without JS, under prefers-reduced-motion, or where background-clip: text is
  * not supported, nothing runs and the title is simply there. The CSS that
  * hides the title until this has prepared it carries its own timed fallback,

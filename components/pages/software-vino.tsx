@@ -5,6 +5,7 @@ import FlowCompress from "@/components/pages/services/FlowCompress";
 import Media from "@/components/site/Media";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
+import TitlePaint from "@/components/site/TitlePaint";
 import { serviceLd } from "@/lib/seo/jsonld";
 import { demoHref } from "@/lib/demo";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
@@ -60,6 +61,7 @@ export default async function SoftwarePage(props: Params) {
       <JsonLd data={serviceLd(d.hero.eyebrow, d.hero.sub, localePath(locale, "/software"))} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

@@ -12,6 +12,7 @@ import { site } from "@/lib/i18n/site";
 import Field from "@/components/site/field/Field";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
+import TitlePaint from "@/components/site/TitlePaint";
 import { serviceLd } from "@/lib/seo/jsonld";
 import "../services.css";
 
@@ -59,6 +60,7 @@ export default async function AnunciosPage(props: Params) {
       <JsonLd data={serviceLd(d.hero.eyebrow, opening, localePath(locale, "/anuncios"))} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

@@ -10,6 +10,7 @@ import WebPackages from "@/components/pages/precios/WebPackages";
 import LizardPeek from "@/components/site/LizardPeek";
 import Media from "@/components/site/Media";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { precios } from "@/lib/i18n/precios";
@@ -70,6 +71,7 @@ export default async function PreciosPage(props: Params) {
 
       {/* ============================ HERO ============================ */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-grid">

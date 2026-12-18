@@ -4,6 +4,7 @@ import Reveal from "@/components/site/Reveal";
 import FlowCompress from "@/components/pages/services/FlowCompress";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
+import TitlePaint from "@/components/site/TitlePaint";
 import { serviceLd } from "@/lib/seo/jsonld";
 import { BRAND, VINO_NAME, wineLink } from "@/lib/brand";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
@@ -57,6 +58,7 @@ export default async function SoftwareCardonPage(props: Params) {
       <JsonLd data={serviceLd(d.hero.eyebrow, d.hero.sub, localePath(locale, "/software"))} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

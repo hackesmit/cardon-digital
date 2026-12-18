@@ -11,6 +11,7 @@ import { rich } from "@/lib/i18n/rich";
 import { site } from "@/lib/i18n/site";
 import { enkanto, enkantoFaq, type EnkantoDict } from "@/lib/i18n/enkanto";
 import Faq from "@/components/site/Faq";
+import TitlePaint from "@/components/site/TitlePaint";
 import { allModules, demoHref, demoIsLive } from "@/lib/demo";
 import { showsPending } from "./pending";
 import "./enkanto-case.css";
@@ -93,6 +94,7 @@ export default async function EnkantoCaseStudy(props: Params) {
 
       {/* ============================ HERO ============================ */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <div className="hero-copy">
             <p className="eyebrow">{d.hero.eyebrow}</p>

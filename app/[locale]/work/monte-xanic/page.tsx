@@ -13,6 +13,7 @@ import { rich } from "@/lib/i18n/rich";
 import { site } from "@/lib/i18n/site";
 import { monteXanic, monteXanicFaq } from "@/lib/i18n/monte-xanic";
 import Faq from "@/components/site/Faq";
+import TitlePaint from "@/components/site/TitlePaint";
 import "./case.css";
 
 type Params = { params: Promise<{ locale: string }> };
@@ -98,6 +99,7 @@ export default async function MonteXanicCaseStudy(props: Params) {
           now is the one full colour photograph on the page, which is the
           identity rule and also the argument. */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <div className="hero-copy">
             <p className="eyebrow">{d.hero.eyebrow}</p>

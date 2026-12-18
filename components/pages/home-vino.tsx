@@ -3,6 +3,7 @@ import Link from "@/components/site/Link";
 import Media from "@/components/site/Media";
 import Faq from "@/components/site/Faq";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { allModules, demoHref } from "@/lib/demo";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { homeVino } from "@/lib/i18n/home-vino";
@@ -79,6 +80,7 @@ export default async function HomeVino(props: Params) {
           line and who already runs it: all four trunk-test answers before the
           photograph, which a phone shows under them. */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container vino-hero">
           <div className="hero-copy">
             <p className="eyebrow">

@@ -6,6 +6,7 @@ import MixExample from "@/components/pages/precios/MixExample";
 import PricingDetails from "@/components/pages/precios/PricingDetails";
 import SectionSeason from "@/components/pages/showcase/SectionSeason";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { allModules, demoHref, demoIsLive } from "@/lib/demo";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { modulos } from "@/lib/i18n/modulos";
@@ -75,6 +76,7 @@ export default function Showcase({ locale }: { locale: Locale }) {
 
       {/* ==================== THE PITCH, AND THE DEMOS ==================== */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

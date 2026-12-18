@@ -4,6 +4,7 @@ import Faq from "@/components/site/Faq";
 import Media from "@/components/site/Media";
 import JsonLd from "@/components/site/JsonLd";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import SiteRise from "@/components/pages/services/SiteRise";
 import WebPackages from "@/components/pages/precios/WebPackages";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
@@ -74,6 +75,7 @@ export default async function SitiosPage(props: Params) {
       <JsonLd data={ldGraph([serviceLd(d.hero.eyebrow, d.hero.sub, href("/sitios-web"))])} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">
