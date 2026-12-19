@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/site/Link";
 import JsonLd from "@/components/site/JsonLd";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { whatsappHref } from "@/lib/contact/links";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { pageMetadata } from "@/lib/i18n/metadata";
@@ -63,6 +64,7 @@ export default async function NegocioLocalPage(props: Params) {
       <JsonLd data={ldGraph([serviceLd(d.meta.title, negocioLocalMeta(locale).description, localePath(locale, PATH))])} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

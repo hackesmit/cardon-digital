@@ -15,6 +15,7 @@ import Faq from "@/components/site/Faq";
 import Field from "@/components/site/field/Field";
 import "./winery.css";
 import Mark from "@/components/site/Mark";
+import TitlePaint from "@/components/site/TitlePaint";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -160,6 +161,7 @@ export default async function WineryPage(props: Params) {
 
       {/* ============================ HERO ============================ */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

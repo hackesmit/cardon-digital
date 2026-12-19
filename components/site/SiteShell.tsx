@@ -8,7 +8,6 @@ import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { site } from "@/lib/i18n/site";
 import { htmlLang, type Locale } from "@/lib/i18n/config";
 import { fontVariables } from "@/lib/fonts";
-import TitlePaint from "@/components/site/TitlePaint";
 import LandingSource from "@/components/site/LandingSource";
 import VisitCount from "@/components/site/VisitCount";
 import { modeScript } from "@/lib/site/modeScript";
@@ -46,7 +45,6 @@ export default function SiteShell({
             </a>
             <ContourField />
             <Nav />
-            <TitlePaint />
             {children}
             <Footer locale={locale} />
             <LandingSource />

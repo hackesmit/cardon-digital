@@ -3,6 +3,7 @@ import Link from "@/components/site/Link";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import WebPackages from "@/components/pages/precios/WebPackages";
 import { BRAND } from "@/lib/brand";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
@@ -52,6 +53,7 @@ export default async function SitiosVino(props: Params) {
       <JsonLd data={ldGraph([serviceLd(d.hero.eyebrow, sub, href("/sitios-web"))])} />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <Reveal>
             <div className="hero-copy">

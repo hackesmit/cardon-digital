@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import CredentialList from "@/components/site/CredentialList";
 import Media from "@/components/site/Media";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { CREDENTIALS } from "@/lib/credentials";
 import { about as aboutCardon, aboutVino } from "@/lib/i18n/about";
 import { BRAND } from "@/lib/brand";
@@ -49,6 +50,7 @@ export default async function AboutPage(props: Params) {
 
       {/* ============================ HERO ============================ */}
       <section className="hero" aria-labelledby="about-title">
+        <TitlePaint />
         <div className="container">
           <div className="hero-grid">
           <div className="hero-copy">

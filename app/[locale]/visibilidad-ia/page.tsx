@@ -4,6 +4,7 @@ import CredentialList, { formatDate } from "@/components/site/CredentialList";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
 import Reveal from "@/components/site/Reveal";
+import TitlePaint from "@/components/site/TitlePaint";
 import { CREDENTIALS } from "@/lib/credentials";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { pageMetadata } from "@/lib/i18n/metadata";
@@ -75,6 +76,7 @@ export default async function VisibilidadPage(props: Params) {
       />
 
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         <div className="container">
           <nav className="crumbs" aria-label={d.crumbs.aria}>
             <ol>

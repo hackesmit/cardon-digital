@@ -17,6 +17,7 @@ import { formatPrice, webPackageFrom, currencyByLocale } from "@/lib/pricing";
 import { BRAND, VINO_NAME, wineLink } from "@/lib/brand";
 import Field from "@/components/site/field/Field";
 import CredentialFloat from "@/components/site/CredentialFloat";
+import TitlePaint from "@/components/site/TitlePaint";
 import { CREDENTIALS } from "@/lib/credentials";
 import "@/app/[locale]/home.css";
 
@@ -125,6 +126,7 @@ export default async function Home(props: Params) {
           sentence, the one action and the risk line land on a 390px screen
           before the visual. Under it, DigitalArc draws the same three clauses. */}
       <section className="hero" aria-label={d.hero.aria}>
+        <TitlePaint />
         {/* The stage: the copy in front and the dot grid loose behind it, to
             the right of the text on a wide screen. On a phone the grid is a
             band under the copy, so the title, the action and the proof line
