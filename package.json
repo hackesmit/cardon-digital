@@ -40,6 +40,9 @@
   "overrides": {
     "next": {
       "postcss": "^8.5.31"
+    },
+    "@node-minify/terser": {
+      "terser": "^5.51.3"
     }
   }
 }
