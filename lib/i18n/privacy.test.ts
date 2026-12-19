@@ -11,3 +11,13 @@ it.each(["es", "en"] as const)("provides the Cardon privacy disclosures in %s", 
   expect(text).toContain("Secretaría Anticorrupción y Buen Gobierno");
   expect(text).toMatch(locale === "es" ? /no responde.*Do Not Track/ : /does not respond.*Do Not Track/);
 });
+
+// The request itself (LFPDPPP ARCO): channel, identity, representative, data.
+// Emptying `procedure` used to leave this file green (hq-kp099).
+it.each([
+  ["es", [/correo de contacto/, /su nombre/, /acrediten su identidad/, /representante/, /Describa los datos/]],
+  ["en", [/Email the contact below/, /your name/, /proving your identity/, /represents you/, /Describe the data/]],
+] as const)("says how to file an ARCO request in %s", (locale, steps) => {
+  expect(privacy[locale].procedureH).toMatch(/ARCO/);
+  for (const step of steps) expect(privacy[locale].procedure).toMatch(step);
+});
