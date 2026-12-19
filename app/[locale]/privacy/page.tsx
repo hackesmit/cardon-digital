@@ -57,6 +57,9 @@ export default async function PrivacyPage(props: Params) {
         <h2>{d.contactH}</h2>
         <p>{d.contactBody}</p>
 
+        <h2>{d.outreachH}</h2>
+        <p>{d.outreachBody}</p>
+
         <h2>{d.hostingH}</h2>
         <p>{d.hostingBody}</p>
 
