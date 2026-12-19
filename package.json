@@ -38,6 +38,9 @@
     "wrangler": "4.170.0"
   },
   "overrides": {
+    "miniflare": {
+      "ws": "^8.23.2"
+    },
     "next": {
       "postcss": "^8.5.31"
     }
