@@ -390,7 +390,7 @@ describe("the notice's own promises about itself", () => {
      of every section that describes collection. Change what the notice says
      and this test goes red with the digest it now wants; the only way to
      green is to write today's date into both locales and into DATE below. */
-  const DATE = { en: "2026-12-12", es: "12 de diciembre de 2026" };
+  const DATE = { en: "2026-12-19", es: "19 de diciembre de 2026" };
   const DESCRIBES_COLLECTION = [
     "measureBody",
     "measureList",
@@ -399,8 +399,9 @@ describe("the notice's own promises about itself", () => {
     "contactBody",
     "hostingBody",
     "clientBody",
+    "outreachBody",
   ] as const;
-  const DIGEST = "9dcc8b3b";
+  const DIGEST = "c9c7b3db";
 
   function digest(text: string): string {
     /* FNV-1a, 32 bit: a short stable number, not a security hash. */

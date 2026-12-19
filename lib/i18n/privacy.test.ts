@@ -21,3 +21,17 @@ it.each([
   expect(privacy[locale].procedureH).toMatch(/ARCO/);
   for (const step of steps) expect(privacy[locale].procedure).toMatch(step);
 });
+
+// Cold outreach (hq-59d1e): the notice an outreach email links must say where
+// the address came from, what it is used for and how to stop it.
+it.each([
+  ["es", [/DENUE/, /INEGI/, /Google Maps/, /redes sociales/, /ofrecerles/, /responda «no»/, /48 horas/, /Daniel Hack/]],
+  ["en", [/DENUE/, /INEGI/, /Google Maps/, /social pages/, /to offer them/, /reply “no”/, /48 hours/, /Daniel Hack/]],
+] as const)("discloses business outreach in %s", (locale, claims) => {
+  for (const claim of claims) expect(privacy[locale].outreachBody).toMatch(claim);
+});
+
+it("no longer promises not to add anyone to a list they did not ask for", () => {
+  expect(privacy.es.contactBody).not.toMatch(/listas de correo que no pidió/);
+  expect(privacy.en.contactBody).not.toMatch(/mailing lists you did not ask for/);
+});

@@ -69,3 +69,9 @@ describe("wine brand legal pages (hq-3f6ut.4)", () => {
     }
   });
 });
+
+// The wine notice inherits the sentence that points at the outreach section,
+// so it must carry the section too (hq-59d1e).
+it.each(["en", "es"] as const)("%s: the wine notice carries the outreach section", (l) => {
+  expect(branded(privacyVino)[l].outreachBody).toBe(privacy[l].outreachBody);
+});
