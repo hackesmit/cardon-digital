@@ -19,6 +19,10 @@
 # Cloudflare credentials: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID from
 # the environment, else from ~/hq/ops/config/site.env (CF_SITE_ENV overrides).
 #
+# A finished build is stamped with its brand and commit (.open-next/cf-stamp).
+# --skip-build deploys only a build whose stamp is this brand at HEAD, so one
+# brand's build cannot reach the other's domain.
+#
 # Exit 0 deployed, 1 build or deploy failed, 2 usage or input error,
 # 4 credentials or brand env missing.
 set -euo pipefail
@@ -75,12 +79,25 @@ if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; th
 fi
 [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || die 4 "Cloudflare credentials incomplete"
 
-echo "cf-deploy: brand $brand, Worker $worker, env '${wenv:-default}', sha $(git rev-parse --short HEAD)"
+# Read once, so the stamp and the deploy message name the commit the build
+# started from even if HEAD moves while it runs.
+sha="$(git rev-parse HEAD)"
+short="$(git rev-parse --short HEAD)"
+stamp=.open-next/cf-stamp
+if [ "$build" = 0 ]; then
+  [ -r "$stamp" ] || die 2 "--skip-build: no stamp at $stamp, so the build's brand and commit are unknown; run without --skip-build"
+  read -r built_brand built_sha < "$stamp" || true
+  [ "${built_brand:-} ${built_sha:-}" = "$brand $sha" ] \
+    || die 2 "--skip-build: the build is ${built_brand:-?} at ${built_sha:-?}, asked for $brand at $sha; run without --skip-build"
+fi
+
+echo "cf-deploy: brand $brand, Worker $worker, env '${wenv:-default}', sha $short"
 [ "$dry" = 1 ] && { echo "cf-deploy: dry run, nothing built or sent"; exit 0; }
 
 if [ "$build" = 1 ]; then
   rm -rf .next .open-next
   npx opennextjs-cloudflare build || die 1 "build failed"
+  echo "$brand $sha" > "$stamp" || die 1 "could not stamp the build"
 fi
 # Static assets skip the Worker, so their headers come from a _headers file
 # (cloudflare/asset-headers.mjs). Written on --skip-build too.
@@ -96,5 +113,5 @@ secrets_json() {
 }
 # The secrets live only in the environment of the wrangler process from here.
 npx wrangler deploy --env "$wenv" --secrets-file <(secrets_json) \
-  --message "git-$(git rev-parse --short HEAD)" || die 1 "deploy failed"
+  --message "git-$short" || die 1 "deploy failed"
 echo "DEPLOYED $worker"
