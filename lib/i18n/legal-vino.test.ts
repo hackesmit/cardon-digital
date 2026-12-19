@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { privacy } from "./privacy";
 import { branded } from "./variant";
 import { privacyVino } from "./privacy-vino";
 import { termsVino } from "./terms-vino";
@@ -29,6 +30,30 @@ describe("wine brand legal pages (hq-3f6ut.4)", () => {
     expect(intro).toContain("Daniel Hack");
     expect(intro).toContain("persona física con actividad empresarial");
     expect(intro).toContain("Final de Calle Plata S/N, Ensenada, Baja California, 22766");
+  });
+
+  // One set of ARCO instructions (hq-kp099): the inherited procedure states the
+  // requirements and the terms, and rightsBody only names that section.
+  it.each(["en", "es"] as const)("%s: rightsBody defers to the inherited ARCO procedure", (l) => {
+    const d = all.privacy[l];
+    expect(d.procedure).toBe(privacy[l].procedure);
+    expect(d.procedure.trim()).not.toBe("");
+    expect(d.timing).toBe(privacy[l].timing);
+    expect(d.rightsBody).toContain(d.procedureH);
+    expect(d.rightsBody).not.toMatch(
+      l === "es" ? /escriba|su nombre|plazo legal|días hábiles/i : /\bemail\b|your name|legal timeframe|business days/i,
+    );
+  });
+
+  // The wine notice shows Cardon's text wherever it has no string of its own,
+  // so it can never be dated before the notice it inherits from.
+  it("is dated no earlier than the notice it inherits from, the same day in both languages", () => {
+    const iso = (s: string) => s.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? "";
+    const wine = iso(all.privacy.en.effective);
+    expect(wine).not.toBe("");
+    expect(wine >= iso(privacy.en.effective)).toBe(true);
+    const es = new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeZone: "UTC" }).format(new Date(wine));
+    expect(all.privacy.es.effective).toContain(es);
   });
 
   it("does not carry Cardon's own page identity or Cardon-only services", () => {
