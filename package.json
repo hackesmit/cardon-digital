@@ -38,6 +38,9 @@
     "wrangler": "4.170.0"
   },
   "overrides": {
+    "file-entry-cache": {
+      "flat-cache": "^4.0.1"
+    },
     "miniflare": {
       "ws": "^8.23.2"
     },
