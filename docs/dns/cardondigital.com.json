@@ -16,12 +16,6 @@
       "ttl": "Automatic"
     },
     {
-      "type": "A",
-      "host": "demo",
-      "value": "76.76.21.21",
-      "ttl": "Automatic"
-    },
-    {
       "type": "CNAME",
       "host": "rsend",
       "value": "send.forge.rmta.net.",
