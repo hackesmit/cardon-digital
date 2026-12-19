@@ -52,3 +52,8 @@ test("the captured record file keeps mail and verification records", () => {
   assert.ok(data.records.some((r) => r.type === "TXT" && r.value.startsWith("google-site-verification=")));
   assert.deepEqual(data.nameservers_before, ["dns1.registrar-servers.com", "dns2.registrar-servers.com"]);
 });
+
+test("the expected list drops the old Vercel demo record (demo now answers from Cloudflare)", () => {
+  const data = JSON.parse(readFileSync(FILE, "utf8"));
+  assert.equal(data.records.some((r) => r.host === "demo"), false);
+});
